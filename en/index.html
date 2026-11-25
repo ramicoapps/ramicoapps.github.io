@@ -108,7 +108,7 @@ a.store:focus-visible{outline:3px solid var(--spark);outline-offset:3px}
 .gallery{position:relative;z-index:1;display:grid;grid-template-columns:auto auto auto;align-items:center;gap:14px 16px}
 .track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:31px;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
 .nav-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(20,26,46,.12);background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:transform .15s ease-out}
 .nav-btn:hover{transform:scale(1.06)}
 .nav-btn:active{transform:scale(.96)}
