@@ -104,8 +104,15 @@ a.store:focus-visible{outline:3px solid var(--spark);outline-offset:3px}
 .phone-wrap::before{content:"";position:absolute;width:340px;height:340px;border-radius:60px;background:rgba(251,191,36,.9);transform:rotate(12deg);top:22%;z-index:0}
 .phone{position:relative;z-index:1;width:260px;border-radius:40px;padding:10px;background:#1B2034;box-shadow:0 40px 70px rgba(0,0,0,.4);transform:rotate(-5deg)}
 .phone img{border-radius:31px;width:100%;height:auto}
-/* the game's store screenshots already show a phone: no dark frame around them */
-.phone.poster{width:290px;padding:0;background:none;border-radius:28px}.phone.poster .track,.phone.poster img{border-radius:28px}.phone.poster img{display:block}
+/* the game's gallery: the phone stays in place, its screen scrolls, and the scene around it
+   (background behind, caption and stickers in front) fades from one to the next */
+.phone.poster{width:310px;aspect-ratio:1320/2868;padding:0;background:#0B4A8F;border-radius:28px;overflow:hidden;container-type:inline-size}
+.phone.poster img{border-radius:0;display:block}
+.scene,.scene img{position:absolute;inset:0}.phone.poster .scene img{height:100%;opacity:0}.phone.poster .scene img:first-child{opacity:1}
+.scene{pointer-events:none}.scene.front{z-index:3}
+.handset{position:absolute;z-index:2;left:11%;top:23.2%;width:78%;padding:2.03cqw;border-radius:10.1cqw;background:linear-gradient(145deg,#3B4150 0%,#16181F 45%,#2A2E38 100%);box-shadow:0 0 0 .47cqw #8D93A3,0 0 0 .86cqw #2A2D36,0 3cqw 6cqw rgba(0,0,0,.45)}
+.poster .track{border-radius:8.3cqw}
+.phone.poster .status{position:absolute;left:2.03cqw;top:2.03cqw;width:calc(100% - 4.06cqw);pointer-events:none}
 /* screenshot gallery: swipe inside the phone, or use the arrows beside it */
 .gallery{position:relative;z-index:1;display:grid;grid-template-columns:auto auto auto;align-items:center;gap:14px 16px}
 .track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:31px;overscroll-behavior-x:contain}
@@ -314,16 +321,20 @@ footer .fl{display:flex;gap:22px;flex-wrap:wrap}
         <div class="phone-wrap">
           <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Cipher Worlds screenshots">
             <button type="button" class="nav-btn prev" aria-label="Previous screenshot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="phone poster"><div class="track">
-              <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 8"><img src="/img/cipher-worlds/en/01-learn-by-playing.webp" alt="Learn Morse code by playing: the home screen with Pip in a pirate outfit and the start button" width="640" height="1391"></div>
-              <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8"><img src="/img/cipher-worlds/en/02-worlds.webp" alt="13 worlds to explore: the world map with 195 levels" width="640" height="1391" loading="lazy"></div>
-              <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8"><img src="/img/cipher-worlds/en/03-send.webp" alt="Tap out real Morse: tapping a Morse key to send a letter" width="640" height="1391" loading="lazy"></div>
-              <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8"><img src="/img/cipher-worlds/en/04-listen.webp" alt="Train your ear: hear a signal and pick the letter" width="640" height="1391" loading="lazy"></div>
-              <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8"><img src="/img/cipher-worlds/en/05-decode.webp" alt="Crack secret messages: words, numbers and punctuation" width="640" height="1391" loading="lazy"></div>
-              <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8"><img src="/img/cipher-worlds/en/06-rewards.webp" alt="Win stars, coins and rewards: the level complete screen with new achievements" width="640" height="1391" loading="lazy"></div>
-              <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8"><img src="/img/cipher-worlds/en/07-dress-up.webp" alt="Dress up Pip: the wardrobe with outfits and hats" width="640" height="1391" loading="lazy"></div>
-              <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8"><img src="/img/cipher-worlds/en/08-pips-world.webp" alt="Build Pip's World and meet Pip's friends" width="640" height="1391" loading="lazy"></div>
-            </div></div>
+            <div class="phone poster">
+              <div class="scene" aria-hidden="true"><img src="/img/cipher-worlds/bg/01-learn-by-playing.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/bg/02-worlds.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/bg/03-send.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/bg/04-listen.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/bg/05-decode.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/bg/06-rewards.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/bg/07-dress-up.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/bg/08-pips-world.webp" alt="" width="640" height="1391" loading="lazy"></div>
+              <div class="handset"><div class="track">
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 8"><img src="/img/cipher-worlds/en/01-learn-by-playing-screen.webp" alt="Learn Morse code by playing: the home screen with Pip in a pirate outfit and the start button" width="480" height="1043"></div>
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8"><img src="/img/cipher-worlds/en/02-worlds-screen.webp" alt="13 worlds to explore: the world map with 195 levels" width="480" height="1043" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8"><img src="/img/cipher-worlds/en/03-send-screen.webp" alt="Tap out real Morse: tapping a Morse key to send a letter" width="480" height="1043" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8"><img src="/img/cipher-worlds/en/04-listen-screen.webp" alt="Train your ear: hear a signal and pick the letter" width="480" height="1043" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8"><img src="/img/cipher-worlds/en/05-decode-screen.webp" alt="Crack secret messages: words, numbers and punctuation" width="480" height="1043" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8"><img src="/img/cipher-worlds/en/06-rewards-screen.webp" alt="Win stars, coins and rewards: the level complete screen with new achievements" width="480" height="1043" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8"><img src="/img/cipher-worlds/en/07-dress-up-screen.webp" alt="Dress up Pip: the wardrobe with outfits and hats" width="480" height="1043" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8"><img src="/img/cipher-worlds/en/08-pips-world-screen.webp" alt="Build Pip's World and meet Pip's friends" width="480" height="1043" loading="lazy"></div>
+              </div><img class="status" src="/img/cipher-worlds/en/status.webp" alt="" width="480" height="65"></div>
+              <div class="scene front" aria-hidden="true"><img src="/img/cipher-worlds/en/01-learn-by-playing-front.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/en/02-worlds-front.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/en/03-send-front.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/en/04-listen-front.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/en/05-decode-front.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/en/06-rewards-front.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/en/07-dress-up-front.webp" alt="" width="640" height="1391" loading="lazy"><img src="/img/cipher-worlds/en/08-pips-world-front.webp" alt="" width="640" height="1391" loading="lazy"></div>
+            </div>
             <button type="button" class="nav-btn next" aria-label="Next screenshot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <p class="count" aria-live="polite">1 / 8</p>
           </div>
@@ -414,13 +425,43 @@ footer .fl{display:flex;gap:22px;flex-wrap:wrap}
 })();
 </script>
 <script>
+/* a gallery with scenes: the scene around the phone follows the screen's scrolling. The background
+   cross-fades; the caption and stickers fade out, then the next ones fade in. */
+function scenes(g, track, n) {
+  var back = g.querySelectorAll('.scene:not(.front) img'), front = g.querySelectorAll('.scene.front img');
+  if (!back.length) return null;
+  var rtl = getComputedStyle(track).direction === 'rtl', leap = null;
+  function paint() {
+    var pos = Math.min(n - 1, Math.max(0, (rtl ? -1 : 1) * track.scrollLeft * n / track.scrollWidth));
+    if (Math.abs(pos - Math.round(pos)) < .01) pos = Math.round(pos);
+    var from = Math.floor(pos), to = Math.min(n - 1, from + 1), f = pos - from;
+    /* last to first (and back): straight from one scene to the other, not through all of them */
+    if (leap) {
+      from = leap[0]; to = leap[1]; f = Math.min(1, Math.max(0, (pos - from) / (to - from)));
+      if (f > .99) { leap = null; f = 1; }
+    }
+    for (var i = 0; i < n; i++) {
+      back[i].style.opacity = i === Math.min(from, to) ? 1 : i === Math.max(from, to) ? (to > from ? f : 1 - f) : 0;
+      front[i].style.opacity = i === from && i === to ? 1 : i === from ? Math.max(0, 1 - 2 * f) : i === to ? Math.max(0, 2 * f - 1) : 0;
+    }
+  }
+  function stop() { leap = null; }
+  track.addEventListener('scroll', paint, { passive: true });
+  track.addEventListener('pointerdown', stop, { passive: true });
+  track.addEventListener('wheel', stop, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+  return { jump: function (a, b) { leap = Math.abs(a - b) > 1 ? [a, b] : null; } };
+}
 /* screenshot galleries: arrows step one screenshot (and wrap around), swiping snaps */
 document.querySelectorAll('.gallery').forEach(function (g) {
   var track = g.querySelector('.track'), slides = track.children, n = slides.length;
   var count = g.querySelector('.count'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fade = scenes(g, track, n);
   function current() { return Math.round(Math.abs(track.scrollLeft) / track.clientWidth); }
   function go(k) {
     k = (k + n) % n;
+    if (fade) fade.jump(current(), k);
     /* offsetLeft ignores the phone's tilt and matches scrollLeft in both text directions */
     track.scrollTo({ left: slides[k].offsetLeft, behavior: still ? 'auto' : 'smooth' });
   }
