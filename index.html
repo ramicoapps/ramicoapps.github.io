@@ -104,6 +104,8 @@ a.store:focus-visible{outline:3px solid var(--spark);outline-offset:3px}
 .phone-wrap::before{content:"";position:absolute;width:340px;height:340px;border-radius:60px;background:rgba(251,191,36,.9);transform:rotate(12deg);top:22%;z-index:0}
 .phone{position:relative;z-index:1;width:260px;border-radius:40px;padding:10px;background:#1B2034;box-shadow:0 40px 70px rgba(0,0,0,.4);transform:rotate(-5deg)}
 .phone img{border-radius:31px;width:100%;height:auto}
+/* the game's store screenshots already show a phone: no dark frame around them */
+.phone.poster{width:290px;padding:0;background:none;border-radius:28px}.phone.poster .track,.phone.poster img{border-radius:28px}.phone.poster img{display:block}
 /* screenshot gallery: swipe inside the phone, or use the arrows beside it */
 .gallery{position:relative;z-index:1;display:grid;grid-template-columns:auto auto auto;align-items:center;gap:14px 16px}
 .track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:31px;overscroll-behavior-x:contain}
@@ -160,7 +162,7 @@ footer .fl{display:flex;gap:22px;flex-wrap:wrap}
 @media (max-width:820px){
   .points{grid-template-columns:1fr}
   .app-row{grid-template-columns:1fr;gap:48px}
-  .phone{width:200px}.nav-btn{width:42px;height:42px}.gallery{column-gap:12px}.phone-wrap::before{width:260px;height:260px}
+  .phone{width:200px}.phone.poster{width:min(220px,calc(100vw - 140px))}.nav-btn{width:42px;height:42px}.gallery{column-gap:12px}.phone-wrap::before{width:260px;height:260px}
   .hero .in{padding:130px 16px 100px}
 }
 @media (max-width:480px){.wrap{padding:0 16px}.nav .wrap{padding-top:16px;padding-bottom:12px;row-gap:12px}html{scroll-padding-top:120px}.links{gap:16px}.word{font-size:19px}}
@@ -312,14 +314,18 @@ footer .fl{display:flex;gap:22px;flex-wrap:wrap}
         <div class="phone-wrap">
           <div class="gallery" role="region" aria-roledescription="קרוסלה" aria-label="צילומי מסך של Cipher Worlds">
             <button type="button" class="nav-btn prev" aria-label="התמונה הקודמת"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="phone"><div class="track">
-              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="1 מתוך 4"><img src="img/cw-home.jpg" alt="מסך הפתיחה של Cipher Worlds: Morse עם פיפ" width="420" height="845"></div>
-              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="2 מתוך 4"><img src="img/cw-world.jpg" alt="מפת השלבים של אחד העולמות" width="420" height="845" loading="lazy"></div>
-              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="3 מתוך 4"><img src="img/cw-level.jpg" alt="שלב במשחק: מקשיבים לאות ובוחרים את התשובה" width="420" height="845" loading="lazy"></div>
-              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="4 מתוך 4"><img src="img/cw-pipworld.jpg" alt="העולם של פיפ, שבונים לאורך המשחק" width="420" height="845" loading="lazy"></div>
+            <div class="phone poster"><div class="track">
+              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="1 מתוך 8"><img src="/img/cipher-worlds/he/01-learn-by-playing.webp" alt="לומדים מורס דרך משחק: מסך הבית עם פיפ בתלבושת פיראט וכפתור ההתחלה" width="640" height="1391"></div>
+              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="2 מתוך 8"><img src="/img/cipher-worlds/he/02-worlds.webp" alt="13 עולמות לגלות: מפת העולמות עם 195 שלבים" width="640" height="1391" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="3 מתוך 8"><img src="/img/cipher-worlds/he/03-send.webp" alt="משדרים מורס אמיתי: מקישים על מפתח מורס ושולחים אות" width="640" height="1391" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="4 מתוך 8"><img src="/img/cipher-worlds/he/04-listen.webp" alt="מאמנים את האוזן: שומעים צליל ובוחרים את האות" width="640" height="1391" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="5 מתוך 8"><img src="/img/cipher-worlds/he/05-decode.webp" alt="מפענחים הודעות סודיות: מילים, מספרים וסימני פיסוק" width="640" height="1391" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="6 מתוך 8"><img src="/img/cipher-worlds/he/06-rewards.webp" alt="כוכבים, מטבעות ופרסים: מסך סיום השלב עם הישגים חדשים" width="640" height="1391" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="7 מתוך 8"><img src="/img/cipher-worlds/he/07-dress-up.webp" alt="מלבישים את פיפ: המלתחה עם תלבושות וכובעים" width="640" height="1391" loading="lazy"></div>
+              <div class="slide" role="group" aria-roledescription="שקופית" aria-label="8 מתוך 8"><img src="/img/cipher-worlds/he/08-pips-world.webp" alt="בונים את העולם של פיפ ופוגשים את החברים שלו" width="640" height="1391" loading="lazy"></div>
             </div></div>
             <button type="button" class="nav-btn next" aria-label="התמונה הבאה"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <p class="count" aria-live="polite">1 / 4</p>
+            <p class="count" aria-live="polite">1 / 8</p>
           </div>
         </div>
       </div>
