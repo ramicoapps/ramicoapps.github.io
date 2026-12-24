@@ -1,0 +1,98 @@
+/* RamiCoApps design tokens. Studio shell = dark (A). Product themes override via [data-theme]. */
+:root {
+  /* brand */
+  --c-midnight: #080d19;
+  --c-navy: #141d32;
+  --c-violet: #7955f5;
+  --c-violet-deep: #5b3bd6;
+  --c-blue: #368bff;
+  --c-aqua: #35d6df;
+  --c-white: #f4f7fc;
+  /* logo tile colours (kept from the existing logo) */
+  --c-tile-blue: #3b82f6;
+  --c-tile-pink: #ec4899;
+  --c-tile-orange: #f59e0b;
+  --c-tile-yellow: #fbbf24;
+  /* semantic */
+  --bg: var(--c-midnight);
+  --surface: #0f172a;
+  --surface-2: var(--c-navy);
+  --text: #eef2fa;
+  --text-dim: #aab5cf;
+  --border: rgba(255, 255, 255, 0.14);
+  --accent: var(--c-aqua);
+  --primary: var(--c-violet-deep);
+  --primary-text: #ffffff;
+  --link: #8fc2ff;
+  --focus: var(--c-aqua);
+  --success: #3ddc97;
+  --warning: #fbbf24;
+  --danger: #ff6b6b;
+  --grad-brand: linear-gradient(100deg, var(--c-violet), var(--c-blue) 55%, var(--c-aqua));
+  --grad-hero: radial-gradient(70% 90% at 75% 55%, #2a1d6e 0%, #10163a 48%, var(--c-midnight) 100%);
+
+  /* type */
+  --font-text: 'Heebo Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Heebo Variable', system-ui, sans-serif;
+  --fs-display: clamp(2.5rem, 6.2vw, 4.75rem);
+  --fs-h1: clamp(2.25rem, 4.8vw, 3.75rem);
+  --fs-h2: clamp(1.75rem, 3.4vw, 2.75rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.625rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-caption: 0.8125rem;
+  --lh-tight: 1.08;
+  --lh-body: 1.65;
+
+  /* space, radius, elevation */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 112px;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 24px; --r-pill: 999px;
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sh-2: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --sh-3: 0 40px 80px rgba(0, 0, 0, 0.5);
+  --wrap: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 68px;
+  --touch: 44px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --d-fast: 150ms; --d-base: 280ms; --d-slow: 700ms;
+
+  /* z-index */
+  --z-header: 50; --z-menu: 60; --z-skip: 100;
+  color-scheme: dark;
+}
+
+/* B: light app theme (Mishmeret and future tools) */
+[data-theme='light'] {
+  --bg: var(--c-white);
+  --surface: #ffffff;
+  --surface-2: #e8eef9;
+  --text: #0b1226;
+  --text-dim: #48526a;
+  --border: rgba(11, 18, 38, 0.16);
+  --primary: #0b1226;
+  --primary-text: #ffffff;
+  --link: #1d4ed8;
+  --accent: #1d4ed8;
+  --focus: #1d4ed8;
+  color-scheme: light;
+}
+
+/* C: game theme (Cipher Worlds and future games) */
+[data-theme='game'] {
+  --bg: #1b1160;
+  --surface: #2a1a80;
+  --surface-2: #3a24ad;
+  --text: #ffffff;
+  --text-dim: #ddd6ff;
+  --border: rgba(255, 255, 255, 0.28);
+  --primary: #ffffff;
+  --primary-text: #2a1a80;
+  --link: #ffd9a0;
+  --accent: #ffb347;
+  --focus: #ffd9a0;
+  --grad-hero: linear-gradient(160deg, #1b1160 0%, #4326c4 55%, #a8348f 100%);
+}

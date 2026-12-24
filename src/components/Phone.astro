@@ -1,0 +1,10 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { img: ImageMetadata; alt: string; sizes?: string; eager?: boolean; class?: string }
+const { img, alt, sizes = '(max-width: 900px) 60vw, 280px', eager = false, class: cls = '' } = Astro.props;
+const widths = [240, 420];
+---
+<div class:list={['phone', cls]}>
+  <Picture src={img} alt={alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} fallbackFormat="webp" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} />
+</div>

@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import { t } from '../i18n/ui';
+import type { Lang, Product } from '../data/products';
+const { product, lang } = Astro.props as { product: Product; lang: Lang };
+const u = t(lang);
+const slides = product.slides;
+const n = slides.length;
+const poster = !!slides[0].bg;
+const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<div class:list={['gal', { poster: false }]} data-gallery role="region" aria-roledescription="carousel" aria-label={`${product.name[lang]}: ${u.product.gallery}`}>
+  <button type="button" class="arrow-btn prev" aria-label={u.product.prev} set:html={arrow}></button>
+  {poster ? (
+    <div class="poster">
+      <div class="scene" aria-hidden="true">
+        {slides.map((s, i) => <Picture src={s.bg!} alt="" widths={[320, 640]} sizes="320px" formats={['avif', 'webp']} fallbackFormat="webp" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} data-on={i === 0 ? '' : undefined} />)}
+      </div>
+      <div class="handset"><div class="track">
+        {slides.map((s, i) => (
+          <div class="slide" role="group" aria-roledescription="slide" aria-label={u.product.slide(i + 1, n)} data-caption={s.alt[lang]}>
+            <Picture src={s.screen![lang]} alt={s.alt[lang]} widths={[240, 480]} sizes="250px" formats={['avif', 'webp']} fallbackFormat="webp" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+          </div>
+        ))}
+      </div></div>
+      <div class="scene front" aria-hidden="true">
+        {slides.map((s, i) => <Picture src={s.front![lang]} alt="" widths={[320, 640]} sizes="320px" formats={['avif', 'webp']} fallbackFormat="webp" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} data-on={i === 0 ? '' : undefined} />)}
+      </div>
+    </div>
+  ) : (
+    <div class="view phone">
+      <div class="track">
+        {slides.map((s, i) => (
+          <div class="slide" role="group" aria-roledescription="slide" aria-label={u.product.slide(i + 1, n)} data-caption={s.alt[lang]}>
+            <Picture src={s.img} alt={s.alt[lang]} widths={[240, 420]} sizes="280px" formats={['avif', 'webp']} fallbackFormat="webp" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+  <button type="button" class="arrow-btn next" aria-label={u.product.next} set:html={arrow}></button>
+  <p class="count" aria-live="polite">1 / {n}</p>
+  <p class="caption" aria-hidden="true">{slides[0].alt[lang]}</p>
+</div>

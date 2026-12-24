@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { Picture } from 'astro:assets';
+import Turntable from './Turntable.astro';
+import { prefix } from '../i18n/ui';
+import { SUPPORT_EMAIL, type Lang } from '../data/products';
+import type { Upcoming } from '../data/upcoming';
+const { lang, game } = Astro.props as { lang: Lang; game: Upcoming };
+const p = prefix(lang);
+const s = { he: { soon: 'בפיתוח', kind: 'משחק', home: 'בית', games: 'משחקים', features: 'מה מחכה', gallery: 'מתוך המשחק', docs: 'מסמכים', plat: 'פלטפורמות', contact: 'יצירת קשר', status: 'סטטוס', statusV: 'בפיתוח, עדיין לא בחנויות' },
+  en: { soon: 'In development', kind: 'Game', home: 'Home', games: 'Games', features: "What's coming", gallery: 'From the game', docs: 'Documents', plat: 'Platforms', contact: 'Contact', status: 'Status', statusV: 'In development, not yet in the stores' } }[lang];
+const site = 'https://ramicoapps.github.io';
+const path = `/games/${game.slug}/`;
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.home, item: site + p + '/' },
+    { '@type': 'ListItem', position: 2, name: s.games, item: site + p + '/#soon' },
+    { '@type': 'ListItem', position: 3, name: game.name[lang], item: site + p + path },
+  ],
+}];
+---
+<Base lang={lang} title={`${game.name[lang]} · RamiCoApps`} description={game.metaDescription[lang]} path={path} current="games" image="/img/og.png" jsonld={jsonld}>
+  <section class="p-hero up-hero" style={`--accent:${game.accent}`}>
+    <div class="wrap">
+      <div>
+        <ol class="crumbs" aria-label="breadcrumb">
+          <li><a href={p + '/'}>{s.home}</a></li>
+          <li><a href={p + '/#soon'}>{s.games}</a></li>
+          <li aria-current="page">{game.name[lang]}</li>
+        </ol>
+        <p class="eyebrow" style="color:var(--accent)">{s.kind} · {s.soon}</p>
+        <h1 class="latin" dir="auto">{game.name[lang]}</h1>
+        <p class="tag">{game.tagline[lang]}</p>
+        <div class="intro"><p>{game.intro[0][lang]}</p><p>{game.intro[1][lang]}</p></div>
+        <ul class="chips" aria-label={s.plat}>{game.platforms.map((x) => <li class="chip">{x}</li>)}</ul>
+        <p class="badge-soon">{s.statusV}</p>
+      </div>
+      <div class="p-art up-cover"><Picture src={game.cover} alt="" widths={[480, 800]} sizes="(max-width: 860px) 90vw, 440px" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" /></div>
+    </div>
+  </section>
+  <section class="p-body" data-theme={undefined}>
+    {game.model && (
+      <div class="wrap model-row" data-reveal>
+        <div><h2>{game.model.title[lang]}</h2><p class="lead">{game.model.text[lang]}</p></div>
+        <Turntable dir={game.model.dir} frames={game.model.frames} label={game.model.label[lang]} hint={game.model.hint[lang]} />
+      </div>
+    )}
+    <div class="wrap">
+      <h2>{s.gallery}</h2>
+      <ul class="up-shots">
+        {game.shots.map((x) => <li><Picture src={x.img} alt={x.alt[lang]} widths={[480, 960]} sizes="(max-width: 700px) 90vw, 420px" formats={['avif', 'webp']} fallbackFormat="webp" loading="lazy" /></li>)}
+      </ul>
+    </div>
+    <div class="wrap grid-2" style="margin-block-start:var(--s-7)">
+      <div data-reveal>
+        <h2>{s.features}</h2>
+        <ul class="ticks">{game.features.map((f) => <li>{f[lang]}</li>)}</ul>
+        <p class="fine">{game.note[lang]}</p>
+      </div>
+      <div data-reveal>
+        {game.legal && <><h2>{s.docs}</h2><nav class="doclist" aria-label={s.docs}>{game.legal.map((d) => <a href={d.href[lang] ?? d.href.en}>{d.label[lang]}</a>)}</nav></>}
+        <dl class="specs" style="margin-block-start:var(--s-6)">
+          <div><dt>{s.status}</dt><dd>{s.statusV}</dd></div>
+          <div><dt>{s.plat}</dt><dd class="latin">{game.platforms.join(' · ')}</dd></div>
+          <div><dt>{s.contact}</dt><dd class="latin"><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>

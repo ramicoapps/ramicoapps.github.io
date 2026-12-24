@@ -1,0 +1,10 @@
+---
+import { t } from '../i18n/ui';
+import type { Lang, Product } from '../data/products';
+const { product, lang } = Astro.props as { product: Product; lang: Lang };
+const u = t(lang);
+---
+<div class="stores">
+  <a class="store" href={product.stores.play} target="_blank" rel="noopener"><img class="gp" src={`/img/badges/google-play-${lang}.png`} alt={`${u.storeAlt.play} ${u.product.newTab}`} width="210" height="81" loading="lazy" /></a>
+  <a class="store" href={product.stores.apple[lang]} target="_blank" rel="noopener"><img src={`/img/badges/app-store-${lang}.svg`} alt={`${u.storeAlt.apple} ${u.product.newTab}`} width="156" height="54" loading="lazy" /></a>
+</div>

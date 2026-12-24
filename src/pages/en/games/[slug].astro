@@ -1,0 +1,9 @@
+---
+import ProductPage from '../../../components/ProductPage.astro';
+import { published } from '../../../data/products';
+export function getStaticPaths() {
+  return published('game').map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+---
+<ProductPage lang="en" product={product} />

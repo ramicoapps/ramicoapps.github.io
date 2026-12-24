@@ -1,0 +1,104 @@
+---
+// Internal component catalogue. Built only when INCLUDE_DESIGN=1 (never in the public release).
+import Base from '../../layouts/Base.astro';
+import Stores from '../../components/Stores.astro';
+import Phone from '../../components/Phone.astro';
+import { products } from '../../data/products';
+
+export function getStaticPaths() {
+  return process.env.INCLUDE_DESIGN === '1' ? [{ params: { x: undefined } }] : [];
+}
+
+const hex = (h: string) => { h = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); };
+const lum = (h: string) => { const [r, g, b] = hex(h).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+
+const swatches = [
+  ['Midnight', '#080d19'], ['Deep Navy', '#141d32'], ['Electric Violet', '#7955f5'], ['Violet deep (buttons)', '#5b3bd6'],
+  ['Digital Blue', '#368bff'], ['Aqua', '#35d6df'], ['Soft White', '#f4f7fc'],
+  ['Tile blue', '#3b82f6'], ['Tile pink', '#ec4899'], ['Tile orange', '#f59e0b'], ['Tile yellow', '#fbbf24'],
+];
+const pairs: [string, string, string, number][] = [
+  ['Body text on Midnight', '#eef2fa', '#080d19', 4.5], ['Dim text on Midnight', '#aab5cf', '#080d19', 4.5],
+  ['White on violet-deep (primary button)', '#ffffff', '#5b3bd6', 4.5], ['White on Electric Violet', '#ffffff', '#7955f5', 4.5],
+  ['Aqua eyebrow on Midnight', '#35d6df', '#080d19', 4.5], ['Link on Midnight', '#8fc2ff', '#080d19', 4.5],
+  ['Text on Soft White (light theme)', '#0b1226', '#f4f7fc', 4.5], ['Dim text on Soft White', '#48526a', '#f4f7fc', 4.5],
+  ['Link on Soft White', '#1d4ed8', '#f4f7fc', 4.5], ['Game text on #1b1160', '#ffffff', '#1b1160', 4.5],
+  ['Game dim text on #2a1a80', '#ddd6ff', '#2a1a80', 4.5], ['Game white on pink end #a8348f', '#ffffff', '#a8348f', 4.5],
+  ['Eyebrow #1d4ed8 on Soft White', '#1d4ed8', '#f4f7fc', 4.5],
+];
+const states = ['default', 'hover', 'pressed', 'focus', 'disabled'];
+const arrow = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base lang="he" title="Design system (internal)" description="Internal component catalogue" path="/design-system/" noindex noAlt headerSolid>
+  <div class="page ds"><div class="wrap">
+    <h1 class="latin">Design system</h1>
+    <p class="lead">Internal catalogue. Not part of the public release (built only with INCLUDE_DESIGN=1).</p>
+
+    <section><h2 class="latin">Colour tokens</h2>
+      <div class="sw-grid">{swatches.map(([n, h]) => <div class="sw"><i style={`background:${h}`}></i><b class="latin">{n}</b><code>{h}</code></div>)}</div>
+    </section>
+
+    <section><h2 class="latin">Contrast (computed at build time)</h2>
+      <table class="tbl latin"><thead><tr><th>Pair</th><th>Ratio</th><th>Need</th><th></th></tr></thead><tbody>
+        {pairs.map(([n, f, b, need]) => { const r = ratio(f, b); return <tr><td>{n}</td><td>{r.toFixed(2)}:1</td><td>{need}:1</td><td class={r >= need ? 'pass' : 'fail'}>{r >= need ? 'PASS' : 'FAIL'}</td></tr>; })}
+      </tbody></table>
+    </section>
+
+    <section><h2 class="latin">Typography</h2>
+      <p style="font-size:var(--fs-display);font-weight:900;line-height:1" class="latin">Display</p>
+      <p style="font-size:var(--fs-h1);font-weight:900">כותרת H1 · Heading 1</p>
+      <p style="font-size:var(--fs-h2);font-weight:900">כותרת H2 · Heading 2</p>
+      <p style="font-size:var(--fs-h3);font-weight:800">כותרת H3 · Heading 3</p>
+      <p>גוף הטקסט · Body text, 17px, line-height 1.65. אפליקציות ומשחקים, בנויים בקפידה.</p>
+      <p style="font-size:var(--fs-small)">Small text · טקסט קטן</p>
+      <p style="font-size:var(--fs-caption);letter-spacing:.06em" class="latin">CAPTION / LABEL</p>
+    </section>
+
+    <section><h2 class="latin">Buttons and states</h2>
+      <table class="tbl latin"><thead><tr><th></th>{states.map((s) => <th>{s}</th>)}</tr></thead><tbody>
+        {['primary', 'secondary', 'ghost'].map((k) => <tr><td>{k}</td>{states.map((s) => <td><a class={`btn btn-${k} is-${s}`} href="#ds" aria-disabled={s === 'disabled' ? 'true' : undefined}>Button</a></td>)}</tr>)}
+      </tbody></table>
+      <p class="cta-row"><a class="btn btn-primary" href="#ds">Primary<span set:html={arrow}></span></a><a class="btn btn-secondary" href="#ds">Secondary</a><a class="btn btn-ghost" href="#ds">Ghost</a></p>
+    </section>
+
+    <section><h2 class="latin">Chips, cards, store buttons</h2>
+      <ul class="chips"><li class="chip">iOS</li><li class="chip">Android</li></ul>
+      <div class="cards" style="margin-block:var(--s-5)"><div class="card"><h3>Card</h3><p>Surface, border and radius tokens.</p></div><div class="card"><h3>Card</h3><p>Second card.</p></div></div>
+      {products.slice(0, 1).map((p) => <Stores product={p} lang="he" />)}
+    </section>
+
+    <section><h2 class="latin">Phone frame</h2>
+      <div style="width:220px">{products[0] && <Phone img={products[0].slides[0].img} alt={products[0].slides[0].alt.he} />}</div>
+    </section>
+
+    <section><h2 class="latin">Themes</h2>
+      <div class="theme-row">
+        <div class="tcard" data-theme="light"><b class="latin">light (apps, B)</b><p>טקסט <a href="#ds">קישור</a></p><a class="btn btn-primary" href="#ds">Primary</a></div>
+        <div class="tcard" data-theme="game"><b class="latin">game (games, C)</b><p>טקסט <a href="#ds">קישור</a></p><a class="btn btn-primary" href="#ds">Primary</a></div>
+        <div class="tcard"><b class="latin">studio (A)</b><p>טקסט <a href="#ds">קישור</a></p><a class="btn btn-primary" href="#ds">Primary</a></div>
+      </div>
+    </section>
+
+    <section><h2 class="latin">Motion tokens</h2>
+      <p class="latin">fast 150ms · base 280ms · slow 700ms · ease-out cubic-bezier(.22,1,.36,1) · all motion disabled under prefers-reduced-motion</p>
+    </section>
+  </div></div>
+</Base>
+<style is:global>
+.ds .sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s-4)}
+.ds .sw i{display:block;height:64px;border-radius:var(--r-md);border:1px solid var(--border);margin-block-end:var(--s-2)}
+.ds .sw b{display:block;font-size:var(--fs-small)}.ds .sw code{color:var(--text-dim);font-size:var(--fs-caption)}
+.ds .tbl{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
+.ds .tbl th,.ds .tbl td{padding:10px 12px;border-block-end:1px solid var(--border);text-align:start}
+.ds .pass{color:var(--success);font-weight:800}.ds .fail{color:var(--danger);font-weight:800}
+.ds .btn.is-hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px color-mix(in srgb,var(--primary) 80%,transparent)}
+.ds .btn-secondary.is-hover{border-color:var(--text)}.ds .btn-ghost.is-hover{text-decoration:underline}
+.ds .btn.is-pressed{transform:scale(.98)}
+.ds .btn.is-focus{outline:3px solid var(--focus);outline-offset:3px}
+.ds .btn.is-disabled{opacity:.5}
+.ds .theme-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s-4)}
+.ds .tcard{padding:var(--s-5);border-radius:var(--r-md);background:var(--bg);color:var(--text);border:1px solid var(--border);display:grid;gap:var(--s-3);justify-items:start}
+.ds .tcard a:not(.btn){color:var(--link)}
+.ds .tcard[data-theme=game]{background:var(--grad-hero)}
+</style>

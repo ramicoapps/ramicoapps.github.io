@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, prefix } from '../i18n/ui';
+import { published, SUPPORT_EMAIL, type Lang } from '../data/products';
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const p = prefix(lang);
+---
+<Base lang={lang} title={`${u.support.title} · RamiCoApps`} description={u.support.lead} path="/support/" current="support">
+  <div class="page"><div class="wrap">
+    <h1>{u.support.title}</h1>
+    <p class="lead">{u.support.lead}</p>
+    <section aria-labelledby="c-h">
+      <h2 id="c-h">{u.support.contact}</h2>
+      <p>{u.support.contactText} <a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr">{SUPPORT_EMAIL}</a></p>
+    </section>
+    <section aria-labelledby="l-h">
+      <h2 id="l-h">{u.support.legal}</h2>
+      <div class="cards">
+        {published().map((pr) => (
+          <div class="card">
+            <h3>{pr.name[lang]}</h3>
+            <nav class="doclist" aria-label={pr.name[lang]}>
+              {pr.legal.map((d) => <a href={`${pr.legalBase}/${lang}/${d.key}/`}>{d.label[lang]}</a>)}
+            </nav>
+          </div>
+        ))}
+        <div class="card">
+          <h3>{u.support.siteDocs}</h3>
+          <nav class="doclist" aria-label={u.support.siteDocs}>
+            <a href={p + '/privacy/'}>{u.support.sitePrivacy}</a>
+            <a href={p + '/accessibility/'}>{u.support.siteAccess}</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </div></div>
+</Base>

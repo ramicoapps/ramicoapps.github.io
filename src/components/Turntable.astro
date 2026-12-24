@@ -1,0 +1,8 @@
+---
+// Drag-to-rotate 3D view built from pre-rendered frames (Blender). No libraries, no WebGL.
+const { dir, frames, label, hint } = Astro.props as { dir: string; frames: number; label: string; hint: string };
+---
+<div class="turn" data-turntable data-dir={dir} data-frames={frames} tabindex="0" role="group" aria-roledescription="3D viewer" aria-label={label}>
+  <img src={`${dir}/f00.webp`} alt="" width="600" height="600" loading="lazy" decoding="async" draggable="false" />
+  <p class="turn-hint" aria-hidden="true">{hint}</p>
+</div>

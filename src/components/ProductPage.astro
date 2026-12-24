@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from './Gallery.astro';
+import Stores from './Stores.astro';
+import { Picture } from 'astro:assets';
+import { t, prefix } from '../i18n/ui';
+import { pathFor, SUPPORT_EMAIL, type Lang, type Product } from '../data/products';
+const { lang, product } = Astro.props as { lang: Lang; product: Product };
+const u = t(lang);
+const p = prefix(lang);
+const site = 'https://ramicoapps.github.io';
+const isGame = product.type === 'game';
+const listPath = isGame ? '/games/' : '/apps/';
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': product.schemaType,
+    name: product.name[lang],
+    description: product.metaDescription[lang],
+    applicationCategory: product.category,
+    operatingSystem: product.platforms.join(', '),
+    inLanguage: lang,
+    url: site + p + pathFor(product),
+    publisher: { '@type': 'Organization', name: 'RamiCoApps', url: site + '/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: u.breadcrumbHome, item: site + p + '/' },
+      { '@type': 'ListItem', position: 2, name: isGame ? u.games.eyebrow : u.apps.eyebrow, item: site + p + '/#' + (isGame ? 'games' : 'apps') },
+      { '@type': 'ListItem', position: 3, name: product.name[lang], item: site + p + pathFor(product) },
+    ],
+  },
+];
+const og = `/img/og-${product.slug}.png`;
+---
+<Base lang={lang} title={`${product.name[lang]} · RamiCoApps`} description={product.metaDescription[lang]} path={pathFor(product)} current={isGame ? 'games' : 'apps'} image={og} jsonld={jsonld} headerSolid={product.theme.mode === "light"}>
+  <section class="p-hero" data-theme={product.theme.mode}>
+    <div class="wrap">
+      <div>
+        <ol class="crumbs" aria-label="breadcrumb">
+          <li><a href={p + '/'}>{u.breadcrumbHome}</a></li>
+          <li><a href={p + '/#' + (isGame ? 'games' : 'apps')}>{isGame ? u.games.eyebrow : u.apps.eyebrow}</a></li>
+          <li aria-current="page">{product.name[lang]}</li>
+        </ol>
+        <div class="p-id">
+          <Picture src={product.icon} alt="" widths={[72, 144]} sizes="72px" formats={['webp']} fallbackFormat="webp" loading="eager" />
+          <p class="eyebrow" style="margin:0;color:var(--accent)">{isGame ? u.product.game : u.product.app}</p>
+        </div>
+        <h1 class:list={[{ latin: isGame }]} dir={isGame ? 'auto' : undefined}>{product.name[lang]}</h1>
+        <p class="tag">{product.tagline[lang]}</p>
+        <div class="intro">
+          <p><strong>{product.headline[lang]}.</strong> {product.intro[0][lang]}</p>
+          <p>{product.intro[1][lang]}</p>
+        </div>
+        <ul class="chips" aria-label={u.product.platforms}>{product.platforms.map((x) => <li class="chip">{x}</li>)}</ul>
+        <Stores product={product} lang={lang} />
+      </div>
+      <div class="p-art"><Gallery product={product} lang={lang} /></div>
+    </div>
+  </section>
+
+  <section class="p-body" data-theme={product.theme.mode === 'game' ? undefined : product.theme.mode}>
+    <div class="wrap grid-2">
+      <div data-reveal>
+        <h2>{u.product.features}</h2>
+        <ul class="ticks">{product.features.map((f) => <li>{f[lang]}</li>)}</ul>
+        <p class="fine">{product.note[lang]}</p>
+      </div>
+      <div data-reveal>
+        <h2>{u.product.docs}</h2>
+        <nav class="doclist" aria-label={u.product.docs}>
+          {product.legal.map((d) => <a href={`${product.legalBase}/${lang}/${d.key}/`}>{d.label[lang]}</a>)}
+        </nav>
+        <dl class="specs" style="margin-block-start:var(--s-6)">
+          <div><dt>{u.product.platforms}</dt><dd class="latin">{product.platforms.join(' · ')}</dd></div>
+          <div><dt>{u.product.languages}</dt><dd>{u.product.languagesValue(product.languagesCount)}</dd></div>
+          <div><dt>{u.product.support}</dt><dd class="latin"><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>

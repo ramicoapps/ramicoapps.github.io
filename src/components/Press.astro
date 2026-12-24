@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { prefix } from '../i18n/ui';
+import { published, SUPPORT_EMAIL, type Lang } from '../data/products';
+const { lang } = Astro.props as { lang: Lang };
+const p = prefix(lang);
+const s = {
+  he: { title: 'ערכת עיתונות', lead: 'לוגו, אייקונים וצילומי מסך רשמיים של RamiCoApps ושל המוצרים שלנו, לשימוש בכתבות, בסקירות ובמאמרים.', logo: 'לוגו', logoText: 'הסימן הרשמי, ללא שינוי. אפשר להשתמש בגרסה הצבעונית או בגרסה חד-צבעית. אין לצבוע מחדש, למתוח, לסובב או להוסיף אפקטים.', color: 'צבעוני', dark: 'חד-צבעי כהה', light: 'חד-צבעי בהיר', icons: 'אייקוני אפליקציה', shots: 'צילומי מסך', all: 'הורדת כל הנכסים (ZIP)', zipNote: 'כולל את הלוגו בכל הגרסאות, האייקונים וקובץ עובדות עם קישורי החנויות.', contact: 'פנייה לעיתונאים', contactText: 'שאלות, חומרים נוספים או ראיון:', svg: 'SVG', png: 'PNG', dl: 'הורדה' },
+  en: { title: 'Press kit', lead: 'Official logo, icons and screenshots of RamiCoApps and our products, for articles, reviews and write-ups.', logo: 'Logo', logoText: 'The official mark, unchanged. Use the colour or a single-colour version. Please do not recolour, stretch, rotate or add effects.', color: 'Colour', dark: 'Mono, dark', light: 'Mono, light', icons: 'App icons', shots: 'Screenshots', all: 'Download all assets (ZIP)', zipNote: 'Includes every logo version, the app icons and a facts file with the store links.', contact: 'Press contact', contactText: 'Questions, more material or an interview:', svg: 'SVG', png: 'PNG', dl: 'Download' },
+}[lang];
+const logos = [
+  { n: s.color, base: 'ramicoapps-mark-color', bg: '#f4f7fc' },
+  { n: s.dark, base: 'ramicoapps-mark-mono-dark', bg: '#f4f7fc' },
+  { n: s.light, base: 'ramicoapps-mark-mono-light', bg: '#080d19' },
+];
+const icons = [
+  { n: published().find((x) => x.slug === 'mishmeret')?.name[lang] ?? 'Mishmeret', f: '/press/mishmeret-icon.png' },
+  { n: published().find((x) => x.slug === 'cipher-worlds')?.name[lang] ?? 'Cipher Worlds', f: '/press/cipher-worlds-icon.png' },
+];
+const shots = [
+  { n: 'Mishmeret', dir: 'mishmeret', w: 420, h: 845, files: ['m-home.jpg', 'm-shifts.jpg', 'm-chart.jpg', 'm-add.jpg'] },
+  { n: 'Cipher Worlds', dir: 'cipher-worlds-' + lang, w: 480, h: 1043, files: ['01-learn-by-playing-screen.webp', '02-worlds-screen.webp', '03-send-screen.webp', '04-listen-screen.webp', '05-decode-screen.webp', '06-rewards-screen.webp', '07-dress-up-screen.webp', '08-pips-world-screen.webp'] },
+];
+---
+<Base lang={lang} title={`${s.title} · RamiCoApps`} description={s.lead} path="/press/">
+  <div class="page"><div class="wrap">
+    <h1>{s.title}</h1>
+    <p class="lead">{s.lead}</p>
+    <p><a class="btn btn-primary" href="/press/ramicoapps-press-kit.zip" download>{s.all}</a></p>
+    <p class="muted">{s.zipNote}</p>
+
+    <section aria-labelledby="pl-h"><h2 id="pl-h">{s.logo}</h2><p>{s.logoText}</p>
+      <div class="cards">
+        {logos.map((l) => (
+          <div class="card press-card">
+            <div class="press-prev" style={`background:${l.bg}`}><img src={`/brand/${l.base}.svg`} alt="" width="72" height="91" loading="lazy" /></div>
+            <h3>{l.n}</h3>
+            <p class="doclist"><a href={`/brand/${l.base}.svg`} download>{s.svg} · {s.dl}</a><a href={`/brand/${l.base}-512.png`} download>{s.png} · {s.dl}</a></p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="pi-h"><h2 id="pi-h">{s.icons}</h2>
+      <div class="cards">
+        {icons.map((i) => (
+          <div class="card press-card">
+            <div class="press-prev"><img src={i.f} alt="" width="96" height="96" loading="lazy" style="border-radius:22px" /></div>
+            <h3>{i.n}</h3><p class="doclist"><a href={i.f} download>{s.png} · {s.dl}</a></p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="ps-h"><h2 id="ps-h">{s.shots}</h2>
+      {shots.map((g) => (
+        <div>
+          <h3>{g.n}</h3>
+          <ul class="press-shots">
+            {g.files.map((f, i) => <li><a href={`/press/screenshots/${g.dir}/${f}`} download><img src={`/press/screenshots/${g.dir}/${f}`} alt="" width={g.w} height={g.h} loading="lazy" /><span>{`${g.n} ${i + 1}`} · {s.dl}</span></a></li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="pc-h"><h2 id="pc-h">{s.contact}</h2>
+      <p>{s.contactText} <a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr">{SUPPORT_EMAIL}</a></p>
+    </section>
+  </div></div>
+</Base>

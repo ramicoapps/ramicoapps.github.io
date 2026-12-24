@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+import { published, pathFor } from '../data/products';
+import { upcoming } from '../data/upcoming';
+---
+<Base lang="he" title="404 · RamiCoApps" description={ui.he.notFound.text} path="/404/" noindex noAlt>
+  <div class="page"><div class="wrap">
+    <p class="nf-code latin" aria-hidden="true">404</p>
+    <h1>{ui.he.notFound.title}</h1>
+    <p class="lead">{ui.he.notFound.text}</p>
+    <p class="cta-row"><a class="btn btn-primary" href="/">{ui.he.notFound.home}</a></p>
+    <nav class="doclist nf-links" aria-label="קישורים מהירים">
+      {published().map((x) => <a href={pathFor(x)}>{x.name.he}</a>)}
+      {upcoming.map((g) => <a href={`/games/${g.slug}/`}>{g.name.he}</a>)}
+      <a href="/support/">תמיכה</a>
+    </nav>
+    <p class="lead" lang="en" dir="ltr" style="margin-top:2rem">{ui.en.notFound.title}. <a href="/en/">{ui.en.notFound.home}</a></p>
+  </div></div>
+</Base>
+<style is:global>
+.nf-code{font-size:clamp(5rem,22vw,11rem);font-weight:900;line-height:1;margin:0;background:linear-gradient(120deg,var(--c-violet),var(--c-blue),var(--c-aqua));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nf-links{max-width:28rem;margin-block-start:var(--s-6)}
+</style>

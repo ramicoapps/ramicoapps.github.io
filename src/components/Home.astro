@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Phone from './Phone.astro';
+import Stores from './Stores.astro';
+import { Picture } from 'astro:assets';
+import { t, prefix } from '../i18n/ui';
+import { published, pathFor, type Lang } from '../data/products';
+import { upcoming } from '../data/upcoming';
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const p = prefix(lang);
+const apps = published('app');
+const games = published('game');
+const heroA = apps[0], heroG = games[0];
+const arrow = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const site = 'https://ramicoapps.github.io';
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'RamiCoApps', url: site + '/', email: 'ramicoapps@gmail.com', logo: site + '/apple-touch-icon.png' },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'RamiCoApps', url: site + '/', inLanguage: ['he', 'en'] },
+];
+// Numbers come from the product data, so they can never drift from reality.
+const pubs = published();
+const langCounts = [...new Set(pubs.map((x) => x.languagesCount))];
+const facts = u.about.facts
+  .map(([n, l], i) => (i === 0 ? [String(pubs.length), l] : i === 2 ? (langCounts.length === 1 ? [String(langCounts[0]), l] : null) : [n, l]))
+  .filter(Boolean) as [string, string][];
+const soonT = lang === 'he'
+  ? { eyebrow: 'בדרך', title: 'משחקים שבפיתוח', lead: 'עוד שני משחקים בדרך. הם עדיין לא בחנויות, וכאן אפשר להציץ על מה שמתבשל.', badge: 'בפיתוח', more: 'לפרטים' }
+  : { eyebrow: 'On the way', title: 'Games in development', lead: 'Two more games are on the way. They are not in the stores yet, and this is a peek at what we are making.', badge: 'In development', more: 'Details' };
+---
+<Base lang={lang} title={lang === 'he' ? 'RamiCoApps · אפליקציות ומשחקים' : 'RamiCoApps · Apps and games'} description={lang === 'he' ? 'RamiCoApps: סטודיו עצמאי לאפליקציות ומשחקים. משמרת, מעקב משמרות ומחשבון שכר, ו-Cipher Worlds: Morse, משחק ללימוד קוד מורס. לאייפון ולאנדרואיד.' : 'RamiCoApps: an independent studio for apps and games. Mishmeret, a shift and pay tracker, and Cipher Worlds: Morse, a game for learning Morse code. For iPhone and Android.'} path="/" jsonld={jsonld}>
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">{u.hero.eyebrow}</p>
+        <h1 id="h1">{u.hero.title}</h1>
+        <p class="lead" set:html={u.hero.lead}></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#apps">{u.hero.ctaApps}<span set:html={arrow}></span></a>
+          <a class="btn btn-secondary" href="#games">{u.hero.ctaGames}</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="false">
+        <Phone class="p1" img={heroG.slides[0].screen![lang]} alt={heroG.slides[0].alt[lang]} eager sizes="(max-width: 900px) 40vw, 250px" />
+        <Phone class="p2" img={heroA.slides[0].img} alt={heroA.slides[0].alt[lang]} eager sizes="(max-width: 900px) 40vw, 250px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apps" aria-labelledby="apps-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">{u.apps.eyebrow}</p>
+        <h2 id="apps-h">{u.apps.title}</h2>
+      </div>
+      {apps.map((a) => (
+        <article class="feature-app" data-reveal>
+          <div>
+            <p class="eyebrow">{u.product.app}</p>
+            <h3>{a.name[lang]}</h3>
+            <p class="tag">{a.tagline[lang]}</p>
+            <p class="desc">{a.intro[0][lang]}</p>
+            <ul class="chips" aria-label={u.product.platforms}>{a.platforms.map((x) => <li class="chip">{x}</li>)}</ul>
+            <Stores product={a} lang={lang} />
+            <p class="cta-row"><a class="btn btn-secondary" href={p + pathFor(a)}>{u.product.page}<span set:html={arrow}></span></a></p>
+          </div>
+          <div class="art"><Phone img={a.slides[1].img} alt={a.slides[1].alt[lang]} sizes="(max-width: 860px) 60vw, 260px" /></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="games" aria-labelledby="games-h" style="padding-block-start:0">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">{u.games.eyebrow}</p>
+        <h2 id="games-h">{u.games.title}</h2>
+      </div>
+      {games.map((g) => (
+        <article class="feature-game" data-reveal>
+          <div>
+            <p class="eyebrow">{u.product.game}</p>
+            <h3 class="latin" dir="auto">{g.name[lang]}</h3>
+            <p class="tag">{g.tagline[lang]}</p>
+            <p class="desc">{g.intro[0][lang]}</p>
+            <ul class="chips" aria-label={u.product.platforms}>{g.platforms.map((x) => <li class="chip">{x}</li>)}</ul>
+            <Stores product={g} lang={lang} />
+            <p class="cta-row"><a class="btn btn-primary" href={p + pathFor(g)}>{u.product.page}<span set:html={arrow}></span></a></p>
+          </div>
+          <div class="art"><div class="poster" style="--n:1"><div class="scene" aria-hidden="true"><Picture src={g.slides[1].bg!} alt="" widths={[320, 640]} sizes="320px" formats={['avif', 'webp']} fallbackFormat="webp" data-on="" /></div><div class="handset"><Picture src={g.slides[1].screen![lang]} alt={g.slides[1].alt[lang]} widths={[240, 480]} sizes="250px" formats={['avif', 'webp']} fallbackFormat="webp" /></div><div class="scene front" aria-hidden="true"><Picture src={g.slides[1].front![lang]} alt="" widths={[320, 640]} sizes="320px" formats={['avif', 'webp']} fallbackFormat="webp" data-on="" /></div></div></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="soon" aria-labelledby="soon-h" style="padding-block-start:0">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">{soonT.eyebrow}</p>
+        <h2 id="soon-h">{soonT.title}</h2>
+        <p class="lead">{soonT.lead}</p>
+      </div>
+      <div class="soon-grid">
+        {upcoming.map((g) => (
+          <a class="soon-card" href={`${p}/games/${g.slug}/`} data-reveal style={`--accent:${g.accent}`}>
+            <Picture src={g.cover} alt="" widths={[360, 720]} sizes="(max-width: 700px) 90vw, 440px" formats={['avif', 'webp']} fallbackFormat="webp" />
+            <div class="soon-body">
+              <span class="badge-soon">{soonT.badge}</span>
+              <h3 class="latin" dir="auto">{g.name[lang]}</h3>
+              <p>{g.tagline[lang]}</p>
+              <span class="soon-more">{soonT.more}<span set:html={arrow}></span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h" style="padding-block-start:0">
+    <div class="wrap about-grid" data-reveal>
+      <div>
+        <p class="eyebrow">{u.about.eyebrow}</p>
+        <h2 id="about-h">{u.about.title}</h2>
+        {u.about.body.map((b) => <p>{b}</p>)}
+      </div>
+      <div class="facts">
+        {facts.map(([n, l]) => <div class="fact"><b>{n}</b><span>{l}</span></div>)}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import { t, prefix } from '../i18n/ui';
+import { upcoming } from '../data/upcoming';
+import { published, pathFor, SUPPORT_EMAIL, type Lang } from '../data/products';
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const p = prefix(lang);
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href={p + '/'} aria-label={u.nav.home}><Logo size={22} /><span class="word"><b>RamiCo</b><i>Apps</i></span></a>
+      </div>
+      <div>
+        <h2>{u.footer.products}</h2>
+        <ul>
+          {published().map((pr) => <li><a href={p + pathFor(pr)}>{pr.name[lang]}</a></li>)}
+          {upcoming.map((g) => <li><a href={`${p}/games/${g.slug}/`}>{g.name[lang]}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>{u.footer.support}</h2>
+        <ul>
+          <li><a href={p + '/support/'}>{u.support.title}</a></li>
+          <li><a href={p + '/press/'}>{lang === 'he' ? 'ערכת עיתונות' : 'Press kit'}</a></li>
+          <li><a href={p + '/privacy/'}>{u.footer.privacy}</a></li>
+          <li><a href={p + '/accessibility/'}>{u.footer.a11y}</a></li>
+          <li><a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr">{SUPPORT_EMAIL}</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">{u.footer.rights(year)}</p>
+  </div>
+</footer>

@@ -1,0 +1,10 @@
+---
+// Upcoming (in-development) games. Released products have their own routes: [slug].astro
+import UpcomingPage from '../../components/UpcomingPage.astro';
+import { upcoming } from '../../data/upcoming';
+export function getStaticPaths() {
+  return upcoming.map((g) => ({ params: { up: g.slug }, props: { game: g } }));
+}
+const { game } = Astro.props;
+---
+<UpcomingPage lang="he" game={game} />

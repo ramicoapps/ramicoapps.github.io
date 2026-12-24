@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+import { t, prefix } from '../i18n/ui';
+import type { Lang } from '../data/products';
+const { lang, path, current = '', noAlt = false, solid = false } = Astro.props as { lang: Lang; path: string; current?: string; noAlt?: boolean; solid?: boolean };
+const u = t(lang);
+const p = prefix(lang);
+const other: Lang = lang === 'he' ? 'en' : 'he';
+const altHref = (other === 'en' ? '/en' : '') + path;
+---
+<header class="hdr" id="top" data-always={solid ? "" : undefined}>
+  <div class="wrap">
+    <a class="brand" href={p + '/'} aria-label={u.nav.home}>
+      <Logo size={24} /><span class="word"><b>RamiCo</b><i>Apps</i></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={u.nav.menu}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label={u.nav.main}>
+      <a href={p + '/#apps'} aria-current={current === 'apps' ? 'page' : undefined}>{u.nav.apps}</a>
+      <a href={p + '/#games'} aria-current={current === 'games' ? 'page' : undefined}>{u.nav.games}</a>
+      <a href={p + '/#about'}>{u.nav.about}</a>
+      <a href={p + '/support/'} aria-current={current === 'support' ? 'page' : undefined}>{u.nav.support}</a>
+      {!noAlt && <a class="lang" href={altHref} lang={other} hreflang={other}>{u.langSwitch.label}</a>}
+    </nav>
+  </div>
+</header>
