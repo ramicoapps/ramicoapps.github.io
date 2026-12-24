@@ -6,6 +6,8 @@ import { Picture } from 'astro:assets';
 import { t, prefix } from '../i18n/ui';
 import { published, pathFor, type Lang } from '../data/products';
 import { upcoming } from '../data/upcoming';
+import pipWelcome from '../assets/brand/pip-welcome.webp';
+import pipCheer from '../assets/brand/pip-celebrating.webp';
 const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 const p = prefix(lang);
@@ -24,6 +26,7 @@ const langCounts = [...new Set(pubs.map((x) => x.languagesCount))];
 const facts = u.about.facts
   .map(([n, l], i) => (i === 0 ? [String(pubs.length), l] : i === 2 ? (langCounts.length === 1 ? [String(langCounts[0]), l] : null) : [n, l]))
   .filter(Boolean) as [string, string][];
+const [t1, t2] = u.hero.title.split(/,\s*/);
 const soonT = lang === 'he'
   ? { eyebrow: 'בדרך', title: 'משחקים שבפיתוח', lead: 'עוד שני משחקים בדרך. הם עדיין לא בחנויות, וכאן אפשר להציץ על מה שמתבשל.', badge: 'בפיתוח', more: 'לפרטים' }
   : { eyebrow: 'On the way', title: 'Games in development', lead: 'Two more games are on the way. They are not in the stores yet, and this is a peek at what we are making.', badge: 'In development', more: 'Details' };
@@ -32,17 +35,19 @@ const soonT = lang === 'he'
   <section class="hero" aria-labelledby="h1">
     <div class="wrap">
       <div>
-        <p class="eyebrow">{u.hero.eyebrow}</p>
-        <h1 id="h1">{u.hero.title}</h1>
-        <p class="lead" set:html={u.hero.lead}></p>
-        <div class="cta-row">
+        <p class="eyebrow" data-in style="--i:0">{u.hero.eyebrow}</p>
+        <h1 id="h1"><span class="hl">{t1},</span> <span class="hl accent">{t2}</span></h1>
+        <p class="lead" data-in style="--i:2" set:html={u.hero.lead}></p>
+        <div class="cta-row" data-in style="--i:3">
           <a class="btn btn-primary" href="#apps">{u.hero.ctaApps}<span set:html={arrow}></span></a>
           <a class="btn btn-secondary" href="#games">{u.hero.ctaGames}</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="false">
+      <div class="hero-art">
+        <span class="tile t1" data-depth="14" aria-hidden="true"></span><span class="tile t2" data-depth="26" aria-hidden="true"></span><span class="tile t3" data-depth="18" aria-hidden="true"></span><span class="tile t4" data-depth="30" aria-hidden="true"></span><span class="tile t5" data-depth="12" aria-hidden="true"></span>
         <Phone class="p1" img={heroG.slides[0].screen![lang]} alt={heroG.slides[0].alt[lang]} eager sizes="(max-width: 900px) 40vw, 250px" />
         <Phone class="p2" img={heroA.slides[0].img} alt={heroA.slides[0].alt[lang]} eager sizes="(max-width: 900px) 40vw, 250px" />
+        <div class="pip" data-depth="34" aria-hidden="true"><Picture src={pipWelcome} alt="" widths={[220, 440]} sizes="(max-width: 900px) 34vw, 220px" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" /></div>
       </div>
     </div>
   </section>
@@ -87,7 +92,7 @@ const soonT = lang === 'he'
             <Stores product={g} lang={lang} />
             <p class="cta-row"><a class="btn btn-primary" href={p + pathFor(g)}>{u.product.page}<span set:html={arrow}></span></a></p>
           </div>
-          <div class="art"><div class="poster" style="--n:1"><div class="scene" aria-hidden="true"><Picture src={g.slides[1].bg!} alt="" widths={[320, 640]} sizes="320px" formats={['avif', 'webp']} fallbackFormat="webp" data-on="" /></div><div class="handset"><Picture src={g.slides[1].screen![lang]} alt={g.slides[1].alt[lang]} widths={[240, 480]} sizes="250px" formats={['avif', 'webp']} fallbackFormat="webp" /></div><div class="scene front" aria-hidden="true"><Picture src={g.slides[1].front![lang]} alt="" widths={[320, 640]} sizes="320px" formats={['avif', 'webp']} fallbackFormat="webp" data-on="" /></div></div></div>
+          <div class="art"><div class="pip-cheer" aria-hidden="true"><Picture src={pipCheer} alt="" widths={[160, 320]} sizes="160px" formats={['avif', 'webp']} fallbackFormat="webp" /></div><div class="poster" style="--n:1"><div class="scene" aria-hidden="true"><Picture src={g.slides[1].bg!} alt="" widths={[320, 640]} sizes="320px" formats={['avif', 'webp']} fallbackFormat="webp" data-on="" /></div><div class="handset"><Picture src={g.slides[1].screen![lang]} alt={g.slides[1].alt[lang]} widths={[240, 480]} sizes="250px" formats={['avif', 'webp']} fallbackFormat="webp" /></div><div class="scene front" aria-hidden="true"><Picture src={g.slides[1].front![lang]} alt="" widths={[320, 640]} sizes="320px" formats={['avif', 'webp']} fallbackFormat="webp" data-on="" /></div></div></div>
         </article>
       ))}
     </div>
@@ -100,11 +105,13 @@ const soonT = lang === 'he'
         <h2 id="soon-h">{soonT.title}</h2>
         <p class="lead">{soonT.lead}</p>
       </div>
-      <div class="soon-grid">
+      <div class="worlds">
         {upcoming.map((g) => (
-          <a class="soon-card" href={`${p}/games/${g.slug}/`} data-reveal style={`--accent:${g.accent}`}>
-            <Picture src={g.cover} alt="" widths={[360, 720]} sizes="(max-width: 700px) 90vw, 440px" formats={['avif', 'webp']} fallbackFormat="webp" />
-            <div class="soon-body">
+          <a class={`world world-${g.world.tone}`} href={`${p}/games/${g.slug}/`} data-reveal style={`--accent:${g.accent}`}>
+            <Picture class="world-bg" src={g.world.bg} alt="" widths={[640, 1100]} sizes="(max-width: 860px) 100vw, 560px" formats={['avif', 'webp']} fallbackFormat="webp" />
+            <span class="world-fx" aria-hidden="true"></span>
+            {g.world.figure && <Picture class="world-figure" src={g.world.figure} alt="" widths={[360, 640]} sizes="(max-width: 860px) 60vw, 320px" formats={['avif', 'webp']} fallbackFormat="webp" />}
+            <div class="world-body">
               <span class="badge-soon">{soonT.badge}</span>
               <h3 class="latin" dir="auto">{g.name[lang]}</h3>
               <p>{g.tagline[lang]}</p>

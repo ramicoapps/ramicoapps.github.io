@@ -35,7 +35,8 @@ const jsonld = [{
         <ul class="chips" aria-label={s.plat}>{game.platforms.map((x) => <li class="chip">{x}</li>)}</ul>
         <p class="badge-soon">{s.statusV}</p>
       </div>
-      <div class="p-art up-cover"><Picture src={game.cover} alt="" widths={[480, 800]} sizes="(max-width: 860px) 90vw, 440px" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" /></div>
+      <div class="p-art up-cover"><div class="up-stage"><Picture src={game.cover} alt="" widths={[480, 800]} sizes="(max-width: 860px) 90vw, 440px" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" />
+        {game.world.tone === 'night' && <span class="up-sweep" aria-hidden="true"></span>}</div></div>
     </div>
   </section>
   <section class="p-body" data-theme={undefined}>

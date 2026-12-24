@@ -24,6 +24,7 @@ export interface Upcoming {
   accent: string;
   legal?: { href: Partial<Record<Lang, string>>; label: L10n }[];
   metaDescription: L10n;
+  world: { bg: ImageMetadata; figure?: ImageMetadata; tone: 'royal' | 'night' };
 }
 
 export const upcoming: Upcoming[] = [
@@ -55,6 +56,7 @@ export const upcoming: Upcoming[] = [
       { img: I('tk/bestiary'), alt: { he: 'הבסטיאריום: המפלצות שכבר פגשתם', en: 'The Bestiary: the monsters you have met' } },
     ],
     accent: '#a78bfa',
+    world: { bg: I('tk/key-art'), figure: I('tk/king-335'), tone: 'royal' },
     legal: [{ href: { en: '/toilet-king/en/privacy/' }, label: { he: 'מדיניות פרטיות (באנגלית)', en: 'Privacy policy' } }],
     metaDescription: {
       he: 'Toilet King: משחק הגנה קומי בתלת-ממד לאנדרואיד ולאייפון, בפיתוח. המלך פלופ השלישי נגד גלי מפלצות שירותים.',
@@ -86,6 +88,7 @@ export const upcoming: Upcoming[] = [
       { img: I('tc/chest-dials'), alt: { he: 'תיבה מכנית עם חוגות וטבעות', en: 'A mechanical chest with dials and rings' } },
     ],
     accent: '#f0b45c',
+    world: { bg: I('tc/lighthouse'), tone: 'night' },
     metaDescription: {
       he: 'Tide Chest: הרפתקת פאזלים תלת-ממדית לאנדרואיד ולאייפון, בפיתוח. פותחים תיבות מכניות במגע בעולם של קרטוגרף ים שנעלם.',
       en: 'Tide Chest: a 3D puzzle adventure for Android and iPhone, in development. Open mechanical chests by touch in the world of a vanished sea cartographer.',

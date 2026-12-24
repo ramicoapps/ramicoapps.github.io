@@ -75,12 +75,12 @@ void root;
 if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const hero = document.querySelector<HTMLElement>('.hero-art');
   if (hero) {
-    const layers = Array.from(hero.querySelectorAll<HTMLElement>('.phone'));
+    const layers = Array.from(hero.querySelectorAll<HTMLElement>('[data-depth], .phone'));
     let raf = 0, nx = 0, ny = 0;
     const apply = () => {
       raf = 0;
-      layers.forEach((el, i) => {
-        const d = (i + 1) * 10;
+      layers.forEach((el) => {
+        const d = Number(el.dataset.depth ?? (el.classList.contains('p1') ? 12 : 22));
         el.style.translate = `${(-nx * d).toFixed(1)}px ${(-ny * d).toFixed(1)}px`;
       });
     };
