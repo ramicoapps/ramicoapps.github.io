@@ -83,7 +83,7 @@ html{scroll-padding-top:84px}
 .why h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin:8px auto 40px;max-width:18em}
 .points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:center}
 .point{display:flex;flex-direction:column;align-items:center;gap:10px}
-.point .t{width:56px;height:56px;border-radius:16px}
+.point .t{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}
 .point h3{font-size:21px;font-weight:800}
 .point p{color:var(--soft);font-size:16px;max-width:22em}
 
@@ -230,9 +230,9 @@ footer .fl{display:flex;align-items:center;gap:0 22px;flex-wrap:wrap}
     <div class="wrap">
       <h2 id="why-h">Why RamiCoApps?</h2>
       <div class="points">
-        <div class="point"><span class="t" style="background:var(--blue)" aria-hidden="true"></span><h3>User-first thinking</h3><p>Every product starts with understanding what users need, with a focus on a comfortable, intuitive experience.</p></div>
-        <div class="point"><span class="t" style="background:var(--pink)" aria-hidden="true"></span><h3>Technology and innovation</h3><p>We combine modern technology and creative solutions to turn ideas into high-quality digital products.</p></div>
-        <div class="point"><span class="t" style="background:var(--orange)" aria-hidden="true"></span><h3>Quality without compromise</h3><p>Attention to the small details, polished design, solid performance and a thoughtfully built experience.</p></div>
+        <div class="point"><span class="t" style="background:var(--blue)" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0"/></svg></span><h3>User-first thinking</h3><p>Every product starts with understanding what users need, with a focus on a comfortable, intuitive experience.</p></div>
+        <div class="point"><span class="t" style="background:var(--pink)" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></span><h3>Technology and innovation</h3><p>We combine modern technology and creative solutions to turn ideas into high-quality digital products.</p></div>
+        <div class="point"><span class="t" style="background:var(--orange)" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.3l5.9-.9L12 3z"/></svg></span><h3>Quality without compromise</h3><p>Attention to the small details, polished design, solid performance and a thoughtfully built experience.</p></div>
       </div>
     </div>
   </section>
@@ -434,9 +434,15 @@ footer .fl{display:flex;align-items:center;gap:0 22px;flex-wrap:wrap}
       if(!still){t.y-=t.v;if(t.y<-10){t.y=H+10;t.x=Math.random()*W;}}
     });
     x.globalAlpha=1;
-    if(!still)requestAnimationFrame(draw);
+    if(!still&&visible)requestAnimationFrame(draw);else running=false;
   }
-  size();draw();
+  /* animate only while the hero is on screen (saves battery) */
+  var visible=true,running=false;
+  function start(){if(!running){running=true;draw();}}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible&&!still)start();},{threshold:0}).observe(c.parentNode);
+  }
+  size();start();
   window.addEventListener('resize',function(){size();if(still)draw();});
 })();
 </script>
