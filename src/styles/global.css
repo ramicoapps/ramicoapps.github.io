@@ -247,3 +247,8 @@ a{color:var(--link);text-underline-offset:3px}
 .up-cover img{width:100%;height:auto;border-radius:var(--r-lg);box-shadow:var(--sh-3)}
 .up-shots{list-style:none;padding:0;margin:var(--s-5) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s-4)}
 .up-shots img{width:100%;height:auto;border-radius:var(--r-md);border:1px solid var(--border)}
+
+/* narrow phones (320px): never let a grid track or long address push the page wider */
+.grid-2>*{min-width:0}
+.specs dd,.specs dt,.doclist a,.fine,.ticks li{overflow-wrap:anywhere}
+@media (max-width:860px){.grid-2{grid-template-columns:minmax(0,1fr)}}
