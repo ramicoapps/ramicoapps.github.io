@@ -24,7 +24,6 @@ export interface Upcoming {
   accent: string;
   legal?: { href: Partial<Record<Lang, string>>; label: L10n }[];
   metaDescription: L10n;
-  model?: { dir: string; frames: number; title: L10n; text: L10n; label: L10n; hint: L10n };
 }
 
 export const upcoming: Upcoming[] = [
@@ -56,13 +55,6 @@ export const upcoming: Upcoming[] = [
       { img: I('tk/bestiary'), alt: { he: 'הבסטיאריום: המפלצות שכבר פגשתם', en: 'The Bestiary: the monsters you have met' } },
     ],
     accent: '#a78bfa',
-    model: {
-      dir: '/3d/king', frames: 36,
-      title: { he: 'המלך פלופ השלישי', en: 'King Plop III' },
-      text: { he: 'המלך בתלת-ממד, כפי שבנינו אותו ב-Blender. אפשר לגרור כדי לסובב אותו.', en: 'The King in 3D, as we built him in Blender. Drag to turn him around.' },
-      label: { he: 'המלך פלופ השלישי בתלת-ממד. גררו או השתמשו בחיצים כדי לסובב.', en: 'King Plop III in 3D. Drag or use the arrow keys to rotate.' },
-      hint: { he: 'גררו כדי לסובב', en: 'Drag to rotate' },
-    },
     legal: [{ href: { en: '/toilet-king/en/privacy/' }, label: { he: 'מדיניות פרטיות (באנגלית)', en: 'Privacy policy' } }],
     metaDescription: {
       he: 'Toilet King: משחק הגנה קומי בתלת-ממד לאנדרואיד ולאייפון, בפיתוח. המלך פלופ השלישי נגד גלי מפלצות שירותים.',

@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Picture } from 'astro:assets';
-import Turntable from './Turntable.astro';
 import { prefix } from '../i18n/ui';
 import { SUPPORT_EMAIL, type Lang } from '../data/products';
 import type { Upcoming } from '../data/upcoming';
@@ -40,12 +39,6 @@ const jsonld = [{
     </div>
   </section>
   <section class="p-body" data-theme={undefined}>
-    {game.model && (
-      <div class="wrap model-row" data-reveal>
-        <div><h2>{game.model.title[lang]}</h2><p class="lead">{game.model.text[lang]}</p></div>
-        <Turntable dir={game.model.dir} frames={game.model.frames} label={game.model.label[lang]} hint={game.model.hint[lang]} />
-      </div>
-    )}
     <div class="wrap">
       <h2>{s.gallery}</h2>
       <ul class="up-shots">

@@ -103,28 +103,3 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
     card.addEventListener('pointerleave', () => { target.style.transform = ''; });
   });
 }
-
-// Turntable: frames are loaded when the viewer nears the viewport; drag, arrow keys, or a slow auto-spin (not with reduced motion).
-document.querySelectorAll<HTMLElement>('[data-turntable]').forEach((el) => {
-  const img = el.querySelector('img')!;
-  const dir = el.dataset.dir!, n = Number(el.dataset.frames);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, loaded = false, timer = 0, dragging = false, startX = 0, startF = 0;
-  const show = (f: number) => { cur = ((f % n) + n) % n; img.src = `${dir}/f${String(cur).padStart(2, '0')}.webp`; };
-  const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
-  const spin = () => { if (!reduce && !timer) timer = window.setInterval(() => show(cur + 1), 110); };
-  const load = () => {
-    if (loaded) return; loaded = true;
-    for (let i = 0; i < n; i++) { const im = new Image(); im.src = `${dir}/f${String(i).padStart(2, '0')}.webp`; }
-    spin();
-  };
-  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) load(); else stop(); }), { rootMargin: '200px' }).observe(el);
-  el.addEventListener('pointerdown', (e) => { dragging = true; startX = e.clientX; startF = cur; stop(); el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); });
-  el.addEventListener('pointermove', (e) => { if (dragging) show(startF - Math.round((e.clientX - startX) / (el.clientWidth / n * 1.6))); });
-  const end = () => { dragging = false; el.classList.remove('is-drag'); };
-  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
-  el.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { stop(); show(cur - 1); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { stop(); show(cur + 1); e.preventDefault(); }
-  });
-});
