@@ -47,8 +47,9 @@ export const upcoming: Upcoming[] = [
       en: 'The game is in development and is not yet in the stores. It is made for players aged 13 and over.',
     },
     platforms: ['Android', 'iOS'],
-    cover: I('tk/map'),
+    cover: I('tk/key-art'),
     shots: [
+      { img: I('tk/map'), alt: { he: 'מפת העולם הראשון עם כוכבים לכל שלב', en: 'The world map of the first world with stars for each level' } },
       { img: I('tk/hud'), alt: { he: 'שלב במשחק: מגדלים לאורך השביל ומדדי הבריאות והגלים', en: 'A level in play: towers along the path with the health and wave meters' } },
       { img: I('tk/defend'), alt: { he: 'ספירה לאחור לפני הגל הראשון: "הגן על המלך!"', en: 'The countdown before the first wave: "Defend your king!"' } },
       { img: I('tk/arsenal'), alt: { he: 'הארסנל: אוסף המגדלים לבחירה', en: 'The Arsenal: the collection of towers to choose from' } },
