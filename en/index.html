@@ -41,7 +41,7 @@
   --head:"Heebo",system-ui,sans-serif;
   --body:"Heebo",system-ui,sans-serif;
   --logo:"Outfit",system-ui,sans-serif;
-  color-scheme:light;
+  color-scheme:light dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -156,6 +156,13 @@ html[dir=rtl] .nav-btn.next svg,html[dir=ltr] .nav-btn.prev svg{transform:scaleX
 .about p+p{margin-top:14px}
 .about p.tag{color:var(--ink);font-weight:800;margin-top:22px}
 .hero p{max-width:40em}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0E1428;--ink:#EDEFF7;--soft:#A9B2CC;--cream:#151C36;--link:#93C5FD}
+  .point p,.about p{color:var(--soft)}
+  mark{background:#3A2F0B;color:#FCD34D}
+  footer{border-top:1px solid rgba(255,255,255,.12)}
+  .band.cream .nav-btn:focus-visible{outline-color:#fff}
+}
 /* about */
 .shots{display:flex;justify-content:center;gap:24px;margin-top:44px;flex-wrap:nowrap}
 .shots img{width:min(200px,28vw);height:auto;border-radius:26px;border:8px solid #1B2034;box-shadow:0 24px 44px rgba(20,26,46,.28)}
