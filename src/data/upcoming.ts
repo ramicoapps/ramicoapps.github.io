@@ -24,7 +24,7 @@ export interface Upcoming {
   accent: string;
   legal?: { href: Partial<Record<Lang, string>>; label: L10n }[];
   metaDescription: L10n;
-  world: { bg: ImageMetadata; figure?: ImageMetadata; tone: 'royal' | 'night' };
+  world: { bg?: ImageMetadata; tone: 'royal' | 'night' };
 }
 
 export const upcoming: Upcoming[] = [
@@ -56,7 +56,7 @@ export const upcoming: Upcoming[] = [
       { img: I('tk/bestiary'), alt: { he: 'הבסטיאריום: המפלצות שכבר פגשתם', en: 'The Bestiary: the monsters you have met' } },
     ],
     accent: '#a78bfa',
-    world: { bg: I('tk/key-art'), figure: I('tk/king-335'), tone: 'royal' },
+    world: { tone: 'royal' },
     legal: [{ href: { en: '/toilet-king/en/privacy/' }, label: { he: 'מדיניות פרטיות (באנגלית)', en: 'Privacy policy' } }],
     metaDescription: {
       he: 'Toilet King: משחק הגנה קומי בתלת-ממד לאנדרואיד ולאייפון, בפיתוח. המלך פלופ השלישי נגד גלי מפלצות שירותים.',

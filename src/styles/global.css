@@ -307,14 +307,10 @@ a{color:var(--link);text-underline-offset:3px}
 .world-royal .world-bg img{filter:blur(10px) saturate(1.15) brightness(.55);transform:scale(1.12)}
 .world-royal:hover .world-bg img{transform:scale(1.18)}
 .world-royal .world-fx{background:linear-gradient(0deg,rgba(20,8,60,.9) 0%,rgba(20,8,60,.35) 55%,rgba(60,20,120,.2) 100%)}
-.world-royal .world-figure{position:absolute;z-index:-1;inset-inline-end:2%;inset-block-end:0;height:88%;width:auto;pointer-events:none}
-.world-royal .world-figure img{height:100%;width:auto;filter:drop-shadow(0 26px 30px rgba(10,0,40,.6));transition:transform .7s var(--ease-out);transform-origin:50% 100%}
-.world-royal:hover .world-figure img{transform:translateY(-10px) scale(1.04) rotate(-1.5deg)}
 .world-night .world-bg img{object-position:50% 25%}
 .world-night .world-fx{background:linear-gradient(0deg,rgba(4,10,22,.95) 0%,rgba(4,10,22,.45) 48%,rgba(4,10,22,.1) 100%)}
 .world-night .world-fx::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,rgba(255,214,140,.18) 50%,transparent 58%);mix-blend-mode:screen;animation:sweep 9s ease-in-out infinite}
 @keyframes sweep{0%,100%{transform:translateX(-70%)}50%{transform:translateX(70%)}}
-@media (max-width:860px){.world-royal .world-figure{height:62%;inset-inline-end:-2%}.world-royal .world-body{padding-inline-end:38%}}
 /* entrance choreography (motion-safe only; h1 stays visible for LCP) */
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes rise-t{from{transform:translateY(26px)}to{transform:none}}
@@ -343,26 +339,23 @@ a{color:var(--link);text-underline-offset:3px}
 .world-royal .world-bg{filter:blur(12px) saturate(1.2) brightness(.5);transform:scale(1.14)}
 .world-royal:hover .world-bg{transform:scale(1.2)}
 .world-night .world-bg{object-position:50% 25%}
-.world-royal .world-figure{height:90%;width:auto;filter:drop-shadow(0 26px 30px rgba(10,0,40,.6));transition:transform .7s var(--ease-out);transform-origin:50% 100%}
-.world-royal:hover .world-figure{transform:translateY(-10px) scale(1.04) rotate(-1.5deg)}
-.world-royal .world-body{max-width:56%}
 .hero-art .pip img,.pip-cheer img{width:100%;height:auto}
 @media (max-width:860px){.world-royal .world-body{max-width:none}}
 .world,.world:hover{text-decoration:none}
 .world-body h3,.world-body p{text-decoration:none}
 .world .soon-more{text-decoration:none;font-weight:800}
 .world:hover .soon-more .arrow{transform:translateX(-3px)}
-@media (max-width:860px){.world-royal .world-figure{inset-block-end:auto;inset-block-start:3%;height:62%;inset-inline-end:-4%}.world{min-height:min(560px,130vw)}}
+@media (max-width:860px){.world{min-height:min(560px,130vw)}}
 /* soft landing from the hero into the page */
 .hero{background:linear-gradient(180deg,transparent 78%,var(--bg) 100%),var(--grad-hero)}
 
-/* in-development pages: the character steps out of the key art */
+/* in-development pages: night key art gets a slow light sweep */
 .up-stage{position:relative;width:100%}
-.up-figure{position:absolute;inset-inline-end:-6%;inset-block-end:-8%;width:46%;height:auto;filter:drop-shadow(0 24px 28px rgba(10,0,40,.6));pointer-events:none}
-@media (prefers-reduced-motion:no-preference){.up-figure{animation:bob 6s ease-in-out infinite}}
 .up-sweep{position:absolute;inset:0;border-radius:var(--r-lg);overflow:hidden;pointer-events:none}
 .up-sweep::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,rgba(255,214,140,.2) 50%,transparent 58%);mix-blend-mode:screen}
 @media (prefers-reduced-motion:no-preference){.up-sweep::after{animation:sweep 9s ease-in-out infinite}}
-.up-figure{inset-inline-end:0;inset-block-end:-4%}
-.up-cover{overflow-x:clip}
-.up-stage .up-figure{width:42%;max-width:230px;height:auto;aspect-ratio:668/900;inset-inline-end:-2%;inset-block-end:-6%;z-index:2}
+
+/* Toilet King world: no character, just the royal palette and the studio tile motif */
+.world-royal{background:radial-gradient(120% 90% at 85% 0%,#c2410c55 0%,transparent 55%),radial-gradient(100% 90% at 10% 100%,#7e22ce 0%,transparent 60%),linear-gradient(160deg,#2a0f55,#14082e)}
+.world-royal::before{content:"";position:absolute;inset:0;z-index:-3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect x='4' y='4' width='36' height='36' rx='9' fill='white' fill-opacity='.06'/%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(120% 90% at 100% 0%,#000,transparent 70%);mask-image:radial-gradient(120% 90% at 100% 0%,#000,transparent 70%)}
+.world-royal .world-fx{background:linear-gradient(0deg,rgba(20,8,60,.55),transparent 60%)}
