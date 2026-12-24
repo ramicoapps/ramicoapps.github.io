@@ -64,7 +64,7 @@ const soonT = lang === 'he'
             <Stores product={a} lang={lang} />
             <p class="cta-row"><a class="btn btn-secondary" href={p + pathFor(a)}>{u.product.page}<span set:html={arrow}></span></a></p>
           </div>
-          <div class="art"><Phone img={a.slides[1].img} alt={a.slides[1].alt[lang]} sizes="(max-width: 860px) 60vw, 260px" /></div>
+          <div class="art"><Phone img={a.slides[1].img} alt={a.slides[1].alt[lang]} sizes="(max-width: 860px) 60vw, 260px" />{a.slides[3] && <div class="phone2" aria-hidden="true"><Phone img={a.slides[3].img} alt="" sizes="(max-width: 860px) 40vw, 200px" /></div>}</div>
         </article>
       ))}
     </div>

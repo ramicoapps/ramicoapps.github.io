@@ -252,3 +252,24 @@ a{color:var(--link);text-underline-offset:3px}
 .grid-2>*{min-width:0}
 .specs dd,.specs dt,.doclist a,.fine,.ticks li{overflow-wrap:anywhere}
 @media (max-width:860px){.grid-2{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- v2 refinement ---- */
+/* signature pattern: the logo's rounded tiles, fading out from the hero's start corner */
+.hero::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect x='3' y='3' width='36' height='36' rx='9' fill='%23fff' fill-opacity='.045'/%3E%3C/svg%3E");background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 90% at 100% 0%,#000,transparent 75%);mask-image:radial-gradient(70% 90% at 100% 0%,#000,transparent 75%);pointer-events:none}
+[dir=ltr] .hero::after,:lang(en) .hero::after{-webkit-mask-image:radial-gradient(70% 90% at 0% 0%,#000,transparent 75%);mask-image:radial-gradient(70% 90% at 0% 0%,#000,transparent 75%)}
+.hero .wrap{z-index:1}
+/* about facts: editorial rows instead of boxed stat cards */
+.facts{gap:0}
+.fact{border:0;border-block-start:1px solid var(--border);border-radius:0;background:none;padding:var(--s-5) 0;display:grid;grid-template-columns:minmax(5.5ch,9ch) 1fr;align-items:baseline;gap:var(--s-4)}
+.fact:last-child{border-block-end:1px solid var(--border)}
+.fact b{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.fact span{font-size:var(--fs-body)}
+/* app feature: second screen for depth */
+.feature-app .art .phone2{position:absolute;inset-inline-end:2%;inset-block-end:-4%;width:min(170px,34vw);transform:rotate(5deg);filter:drop-shadow(0 18px 24px rgba(11,18,38,.25))}
+.feature-app .art .phone2 .phone{width:100%;transform:none}
+@media (max-width:860px){.feature-app .art .phone2{inset-inline-end:6%;width:30vw}}
+/* mobile product pages: identity first, gallery after */
+@media (max-width:900px){.p-art{order:2}}
+.fact{grid-template-columns:minmax(13ch,max-content) 1fr}
+.fact b{white-space:nowrap}
+@media (max-width:480px){.fact{grid-template-columns:1fr;gap:var(--s-2)}}
