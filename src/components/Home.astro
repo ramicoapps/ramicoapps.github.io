@@ -20,12 +20,6 @@ const jsonld = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'RamiCoApps', url: site + '/', email: 'ramicoapps@gmail.com', logo: site + '/apple-touch-icon.png' },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'RamiCoApps', url: site + '/', inLanguage: ['he', 'en'] },
 ];
-// Numbers come from the product data, so they can never drift from reality.
-const pubs = published();
-const langCounts = [...new Set(pubs.map((x) => x.languagesCount))];
-const facts = u.about.facts
-  .map(([n, l], i) => (i === 0 ? [String(pubs.length), l] : i === 2 ? (langCounts.length === 1 ? [String(langCounts[0]), l] : null) : [n, l]))
-  .filter(Boolean) as [string, string][];
 const [t1, t2] = u.hero.title.split(/,\s*/);
 const soonT = lang === 'he'
   ? { eyebrow: 'בדרך', title: 'משחקים שבפיתוח', lead: 'עוד שני משחקים בדרך. הם עדיין לא בחנויות, וכאן אפשר להציץ על מה שמתבשל.', badge: 'בפיתוח', more: 'לפרטים' }
@@ -123,14 +117,11 @@ const soonT = lang === 'he'
   </section>
 
   <section class="section" id="about" aria-labelledby="about-h" style="padding-block-start:0">
-    <div class="wrap about-grid" data-reveal>
+    <div class="wrap about-solo" data-reveal>
       <div>
         <p class="eyebrow">{u.about.eyebrow}</p>
         <h2 id="about-h">{u.about.title}</h2>
         {u.about.body.map((b) => <p>{b}</p>)}
-      </div>
-      <div class="facts">
-        {facts.map(([n, l]) => <div class="fact"><b>{n}</b><span>{l}</span></div>)}
       </div>
     </div>
   </section>

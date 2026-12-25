@@ -359,3 +359,5 @@ a{color:var(--link);text-underline-offset:3px}
 .world-royal{background:radial-gradient(120% 90% at 85% 0%,#c2410c55 0%,transparent 55%),radial-gradient(100% 90% at 10% 100%,#7e22ce 0%,transparent 60%),linear-gradient(160deg,#2a0f55,#14082e)}
 .world-royal::before{content:"";position:absolute;inset:0;z-index:-3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect x='4' y='4' width='36' height='36' rx='9' fill='white' fill-opacity='.06'/%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(120% 90% at 100% 0%,#000,transparent 70%);mask-image:radial-gradient(120% 90% at 100% 0%,#000,transparent 70%)}
 .world-royal .world-fx{background:linear-gradient(0deg,rgba(20,8,60,.55),transparent 60%)}
+
+.about-solo{max-width:46rem}
