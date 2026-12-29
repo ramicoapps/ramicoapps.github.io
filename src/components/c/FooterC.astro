@@ -1,0 +1,31 @@
+---
+// Desktop footer, styled as closing credits. Same links as before the redesign.
+import Logo from '../Logo.astro';
+import { t, prefix } from '../../i18n/ui';
+import { items } from '../../data/view';
+import { SUPPORT_EMAIL, type Lang } from '../../data/products';
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const p = prefix(lang);
+const year = new Date().getFullYear();
+---
+<footer class="c-ftr">
+  <div class="c-ftr-in">
+    <a class="c-brand" href={p + '/'} aria-label={u.nav.home}><Logo size={22} /><span>RamiCoApps</span></a>
+    <div>
+      <h2>{u.footer.products}</h2>
+      <ul>{items(lang).map((i) => <li><a href={p + i.path} class:list={[{ latin: i.latin }]}>{i.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>{u.footer.support}</h2>
+      <ul>
+        <li><a href={p + '/support/'}>{u.support.title}</a></li>
+        <li><a href={p + '/press/'}>{u.x.press}</a></li>
+        <li><a href={p + '/privacy/'}>{u.footer.privacy}</a></li>
+        <li><a href={p + '/accessibility/'}>{u.footer.a11y}</a></li>
+        <li><a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr">{SUPPORT_EMAIL}</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="c-copy">{u.footer.rights(year)}</p>
+</footer>

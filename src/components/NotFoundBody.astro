@@ -1,0 +1,14 @@
+---
+// 404 links, rendered once per layout (content unchanged from the previous 404 page).
+import { ui } from '../i18n/ui';
+import { published, pathFor } from '../data/products';
+import { upcoming } from '../data/upcoming';
+---
+<p class="nf-code latin" aria-hidden="true">404</p>
+<p class="cta-row"><a class="pill" href="/">{ui.he.notFound.home}</a></p>
+<nav class="group nf-links" aria-label="קישורים מהירים">
+  {published().map((x) => <a class="row" href={pathFor(x)}>{x.name.he}</a>)}
+  {upcoming.map((g) => <a class="row" href={`/games/${g.slug}/`}>{g.name.he}</a>)}
+  <a class="row" href="/support/">תמיכה</a>
+</nav>
+<p class="nf-en" lang="en" dir="ltr">{ui.en.notFound.title}. <a href="/en/">{ui.en.notFound.home}</a></p>

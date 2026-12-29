@@ -1,0 +1,14 @@
+---
+// Store badges for a released product (shared by both layouts). Links and alts as before the redesign.
+import { t } from '../i18n/ui';
+import type { Lang } from '../data/products';
+import type { Item } from '../data/view';
+const { item, lang, class: cls = '' } = Astro.props as { item: Item; lang: Lang; class?: string };
+const u = t(lang);
+---
+{item.stores && (
+  <div class:list={['badges', cls]}>
+    <a href={item.stores.apple} target="_blank" rel="noopener"><img src={`/img/badges/app-store-${lang}.svg`} alt={`${u.storeAlt.apple} ${u.product.newTab}`} width="156" height="54" loading="lazy" /></a>
+    <a href={item.stores.play} target="_blank" rel="noopener"><img src={`/img/badges/google-play-${lang}.png`} alt={`${u.storeAlt.play} ${u.product.newTab}`} width="140" height="54" loading="lazy" /></a>
+  </div>
+)}

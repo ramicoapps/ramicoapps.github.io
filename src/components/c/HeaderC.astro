@@ -1,0 +1,21 @@
+---
+// Desktop header: transparent over the first scene, solid once the page scrolls (c.ts).
+import Logo from '../Logo.astro';
+import { t, prefix } from '../../i18n/ui';
+import type { Lang } from '../../data/products';
+const { lang, path, current = '', noAlt = false } = Astro.props as { lang: Lang; path: string; current?: string; noAlt?: boolean };
+const u = t(lang);
+const p = prefix(lang);
+const other: Lang = lang === 'he' ? 'en' : 'he';
+const altHref = (other === 'en' ? '/en' : '') + path;
+---
+<header class="c-hdr" data-c-hdr>
+  <a class="c-brand" href={p + '/'} aria-label={u.nav.home}><Logo size={22} /><span>RamiCoApps</span></a>
+  <nav class="c-nav" aria-label={u.nav.main}>
+    <a href={p + '/#apps'} aria-current={current === 'apps' ? 'page' : undefined}>{u.nav.apps}</a>
+    <a href={p + '/#games'} aria-current={current === 'games' ? 'page' : undefined}>{u.nav.games}</a>
+    <a href={p + '/#about'}>{u.nav.about}</a>
+    <a href={p + '/support/'} aria-current={current === 'support' ? 'page' : undefined}>{u.nav.support}</a>
+    {!noAlt && <a class="c-lang" href={altHref} lang={other} hreflang={other}>{u.langSwitch.label}</a>}
+  </nav>
+</header>

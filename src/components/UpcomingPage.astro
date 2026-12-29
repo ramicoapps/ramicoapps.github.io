@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { Picture } from 'astro:assets';
+import ItemC from './c/ItemC.astro';
+import ItemD from './d/ItemD.astro';
+import { itemBySlug } from '../data/view';
 import { prefix } from '../i18n/ui';
 import { SUPPORT_EMAIL, type Lang } from '../data/products';
 import type { Upcoming } from '../data/upcoming';
@@ -18,48 +20,9 @@ const jsonld = [{
     { '@type': 'ListItem', position: 3, name: game.name[lang], item: site + p + path },
   ],
 }];
+const item = itemBySlug(game.slug, lang);
 ---
 <Base lang={lang} title={`${game.name[lang]} · RamiCoApps`} description={game.metaDescription[lang]} path={path} current="games" image="/img/og.png" jsonld={jsonld}>
-  <section class="p-hero up-hero" style={`--accent:${game.accent}`}>
-    <div class="wrap">
-      <div>
-        <ol class="crumbs" aria-label="breadcrumb">
-          <li><a href={p + '/'}>{s.home}</a></li>
-          <li><a href={p + '/#soon'}>{s.games}</a></li>
-          <li aria-current="page">{game.name[lang]}</li>
-        </ol>
-        <p class="eyebrow" style="color:var(--accent)">{s.kind} · {s.soon}</p>
-        <h1 class="latin" dir="auto">{game.name[lang]}</h1>
-        <p class="tag">{game.tagline[lang]}</p>
-        <div class="intro"><p>{game.intro[0][lang]}</p><p>{game.intro[1][lang]}</p></div>
-        <ul class="chips" aria-label={s.plat}>{game.platforms.map((x) => <li class="chip">{x}</li>)}</ul>
-        <p class="badge-soon">{s.statusV}</p>
-      </div>
-      <div class="p-art up-cover"><div class="up-stage"><Picture src={game.cover} alt="" widths={[480, 800]} sizes="(max-width: 860px) 90vw, 440px" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" />
-        {game.world.tone === 'night' && <span class="up-sweep" aria-hidden="true"></span>}</div></div>
-    </div>
-  </section>
-  <section class="p-body" data-theme={undefined}>
-    <div class="wrap">
-      <h2>{s.gallery}</h2>
-      <ul class="up-shots">
-        {game.shots.map((x) => <li><Picture src={x.img} alt={x.alt[lang]} widths={[480, 960]} sizes="(max-width: 700px) 90vw, 420px" formats={['avif', 'webp']} fallbackFormat="webp" loading="lazy" /></li>)}
-      </ul>
-    </div>
-    <div class="wrap grid-2" style="margin-block-start:var(--s-7)">
-      <div data-reveal>
-        <h2>{s.features}</h2>
-        <ul class="ticks">{game.features.map((f) => <li>{f[lang]}</li>)}</ul>
-        <p class="fine">{game.note[lang]}</p>
-      </div>
-      <div data-reveal>
-        {game.legal && <><h2>{s.docs}</h2><nav class="doclist" aria-label={s.docs}>{game.legal.map((d) => <a href={d.href[lang] ?? d.href.en}>{d.label[lang]}</a>)}</nav></>}
-        <dl class="specs" style="margin-block-start:var(--s-6)">
-          <div><dt>{s.status}</dt><dd>{s.statusV}</dd></div>
-          <div><dt>{s.plat}</dt><dd class="latin">{game.platforms.join(' · ')}</dd></div>
-          <div><dt>{s.contact}</dt><dd class="latin"><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
+  <ItemC slot="c" lang={lang} item={item} />
+  <ItemD slot="d" lang={lang} item={item} />
 </Base>

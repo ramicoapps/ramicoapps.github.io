@@ -1,0 +1,32 @@
+---
+// Support content, rendered once per layout. `id` keeps heading ids unique across the two trees.
+import { t, prefix } from '../i18n/ui';
+import { items } from '../data/view';
+import { SUPPORT_EMAIL, type Lang } from '../data/products';
+const { lang, id } = Astro.props as { lang: Lang; id: string };
+const u = t(lang);
+const p = prefix(lang);
+const withDocs = items(lang).filter((i) => i.live && i.legal.length);
+---
+<section class="doc-sec" aria-labelledby={`${id}-c`}>
+  <h2 id={`${id}-c`}>{u.support.contact}</h2>
+  <div class="group">
+    <a class="row mail" href={`mailto:${SUPPORT_EMAIL}`}><span>{u.support.contactText}</span><span class="v" dir="ltr">{SUPPORT_EMAIL}</span></a>
+  </div>
+</section>
+<section class="doc-sec" aria-labelledby={`${id}-l`}>
+  <h2 id={`${id}-l`}>{u.support.legal}</h2>
+  {withDocs.map((i) => (
+    <div class="doc-group">
+      <h3 class:list={[{ latin: i.latin }]}>{i.name}</h3>
+      <nav class="group" aria-label={i.name}>{i.legal.map((d) => <a class="row" href={d.href}>{d.label}</a>)}</nav>
+    </div>
+  ))}
+  <div class="doc-group">
+    <h3>{u.support.siteDocs}</h3>
+    <nav class="group" aria-label={u.support.siteDocs}>
+      <a class="row" href={p + '/privacy/'}>{u.support.sitePrivacy}</a>
+      <a class="row" href={p + '/accessibility/'}>{u.support.siteAccess}</a>
+    </nav>
+  </div>
+</section>

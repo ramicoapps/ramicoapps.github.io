@@ -14,7 +14,7 @@ for (const [w, h, scheme] of [[320, 640, 'light'], [390, 844, 'light'], [390, 84
   for (const p of [...new Set(pages)]) {
     const page = await ctx.newPage();
     await page.goto('http://localhost:4173' + p, { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('in')));
+    await page.evaluate(() => document.querySelectorAll('[data-reveal], [data-r]').forEach((e) => e.classList.add('in', 'is-in')));
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (over > 0) { total++; console.log(`${w}px ${p} horizontal overflow ${over}px`); }
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();

@@ -1,0 +1,33 @@
+---
+// Optimised picture (AVIF + WebP) that belongs to one layout tree.
+// For tree="c" (desktop, >= 861px) or tree="d" (phone, <= 860px), a first <source> matches the
+// other screen class and points at a 1x1 data GIF, so an eager image in the hidden tree is never
+// downloaded. Lazy images in a display:none tree are not fetched by browsers anyway.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { HIDE_C, HIDE_D } from '../scripts/breakpoint';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  tree?: 'c' | 'd' | 'both';
+  widths: number[];
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+  style?: string;
+}
+const { src, alt, tree = 'both', widths, sizes, eager = false, class: cls, style } = Astro.props;
+const ws = widths.filter((w) => w <= src.width);
+if (!ws.length) ws.push(src.width);
+const [avif, webp] = await Promise.all(['avif', 'webp'].map((format) => getImage({ src, widths: ws, format: format as 'avif' | 'webp' })));
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const hide = tree === 'c' ? HIDE_C : tree === 'd' ? HIDE_D : undefined;
+const h = Math.round((src.height / src.width) * ws[ws.length - 1]);
+---
+<picture class={cls} style={style}>
+  {hide && <source media={hide} srcset={BLANK} />}
+  <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
+  <source type="image/webp" srcset={webp.srcSet.attribute} sizes={sizes} />
+  <img src={webp.src} alt={alt} width={ws[ws.length - 1]} height={h} loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : 'auto'} />
+</picture>

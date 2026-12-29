@@ -9,14 +9,15 @@
     "preview": "astro preview",
     "check:legal": "node scripts/check-legal.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "test": "npm run build && npm run check:legal && npm run check:links && npm run check:a11y && npm run check:keyboard",
+    "test": "npm run build && npm run check:legal && npm run check:links && npm run check:a11y && npm run check:keyboard && npm run check:layout",
     "check:a11y": "node scripts/a11y.mjs",
     "check:keyboard": "node scripts/keyboard.mjs",
     "shots": "node scripts/screenshots.mjs",
     "build:design": "INCLUDE_DESIGN=1 astro build",
     "check:visual": "node scripts/visual.mjs",
     "visual:update": "node scripts/visual.mjs --update",
-    "press-kit": "python3 scripts/make-press-kit.py"
+    "press-kit": "python3 scripts/make-press-kit.py",
+    "check:layout": "node scripts/layout.mjs"
   },
   "dependencies": {
     "@fontsource-variable/heebo": "5.3.1",

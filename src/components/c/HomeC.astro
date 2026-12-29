@@ -1,0 +1,91 @@
+---
+// Desktop home ("C"): an opening scene, one full-screen scene per product, closing "about" credits.
+import Img from '../Img.astro';
+import StoreBadges from '../StoreBadges.astro';
+import { t, prefix } from '../../i18n/ui';
+import { items } from '../../data/view';
+import type { Lang } from '../../data/products';
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const p = prefix(lang);
+const all = items(lang);
+const [t1, t2] = u.hero.title.split(/,\s*/);
+const firstOf = (pred: (i: (typeof all)[number]) => boolean) => all.find(pred)?.slug;
+const anchor: Record<string, string> = {};
+[[firstOf((i) => i.kind === 'app'), 'apps'], [firstOf((i) => i.kind === 'game' && i.live), 'games'], [firstOf((i) => !i.live), 'soon']]
+  .forEach(([slug, id]) => { if (slug) anchor[slug] = id!; });
+const tiles = [['88%', '16%', 90, 12, '#3B82F6', 0], ['14%', '24%', 56, -18, '#EC4899', .4], ['8%', '70%', 130, 8, '#F59E0B', .8], ['80%', '66%', 40, -30, '#FBBF24', 1.2], ['44%', '10%', 70, 24, '#EC4899', 1.6]] as const;
+const arrow = lang === 'he' ? '←' : '→';
+const kindLabel = (k: 'app' | 'game') => (k === 'app' ? u.product.app : u.product.game);
+---
+<section class="scene s-open" data-chapter="RamiCoApps" aria-labelledby="c-h1">
+  <div class="tiles" aria-hidden="true">{tiles.map(([x, y, s, r, c, d]) => <i style={`--x:${x};--y:${y};--s:${s}px;--r:${r}deg;--c:${c};--d:${d}s`}></i>)}</div>
+  <div class="in">
+    <p class="chap center rise">{u.hero.eyebrow}</p>
+    <h1 id="c-h1" class="rise">{t1},<span>{t2}</span></h1>
+    <p class="lead rise" set:html={u.hero.lead}></p>
+  </div>
+  <nav class="reel" aria-label={u.x.chapters}>
+    {all.map((i, n) => <a href={`#c-${i.slug}`}><b class="latin">{String(n + 1).padStart(2, '0')}</b><span class:list={[{ latin: i.latin }]}>{i.name}</span></a>)}
+  </nav>
+  <span class="cue" aria-hidden="true">{u.x.scroll}</span>
+</section>
+
+{all.map((i, n) => {
+  const label = `${String(n + 1).padStart(2, '0')} · ${kindLabel(i.kind)}${i.live ? '' : ' · ' + u.x.soon}`;
+  const id = anchor[i.slug];
+  if (i.kind === 'app') return (
+    <section class="scene s-light" id={`c-${i.slug}`} data-chapter={i.name} style={`--bg:${i.theme.bg};--acc:${i.theme.accent}`} aria-labelledby={`c-h-${i.slug}`}>
+      {id && <span class="anchor" id={id}></span>}
+      <div class="in split">
+        <div data-r>
+          <p class="chap">{label}</p>
+          <h2 class="big" id={`c-h-${i.slug}`}>{i.name}</h2>
+          <p class="sub"><strong>{i.headline}.</strong> {i.intro[0]}</p>
+          <div class="acts"><StoreBadges item={i} lang={lang} /><a class="link" href={p + i.path}>{u.product.page} <span aria-hidden="true">{arrow}</span></a></div>
+        </div>
+        <div class="ring" data-r="zoom" aria-hidden="true">
+          <div class="ph tilt"><Img src={i.shots[0].img} alt="" tree="c" widths={[260, 520]} sizes="240px" /></div>
+          {i.slug === 'mishmeret' && <span class="lbl">{u.x.startShift}</span>}
+        </div>
+      </div>
+    </section>
+  );
+  if (i.live) return (
+    <section class="scene s-game" id={`c-${i.slug}`} data-chapter={i.name} aria-labelledby={`c-h-${i.slug}`}>
+      {id && <span class="anchor" id={id}></span>}
+      {i.art && <Img class="bg blur" src={i.art} alt="" tree="c" widths={[320]} sizes="320px" />}
+      {i.art && <Img class="tall" src={i.art} alt="" tree="c" widths={[640]} sizes="46vw" />}
+      <div class="shade"></div>
+      {i.mascot && <Img class="mascot" src={i.mascot} alt="" tree="c" widths={[300, 600]} sizes="300px" />}
+      <div class="in" data-r>
+        <p class="chap">{label}</p>
+        {i.slug === 'cipher-worlds' && <div class="morse" aria-hidden="true">·−−· ·· ·−−·</div>}
+        <h2 class="big latin" id={`c-h-${i.slug}`}>{i.name}</h2>
+        <p class="sub">{i.intro[0]}</p>
+        <div class="acts"><StoreBadges item={i} lang={lang} /><a class="link" href={p + i.path}>{u.product.page} <span aria-hidden="true">{arrow}</span></a></div>
+      </div>
+    </section>
+  );
+  return (
+    <section class:list={['scene', 's-full', { center: i.night }]} id={`c-${i.slug}`} data-chapter={i.name} style={`--bg:${i.theme.bg}`} aria-labelledby={`c-h-${i.slug}`}>
+      {id && <span class="anchor" id={id}></span>}
+      {i.art && <Img class="bg" src={i.art} alt="" tree="c" widths={[1100, 1600]} sizes="100vw" />}
+      <div class="shade"></div>
+      <div class="in" data-r>
+        <p class="chap">{label}</p>
+        <h2 class:list={['big', { latin: i.latin }]} id={`c-h-${i.slug}`}>{i.name}</h2>
+        <p class="sub">{i.intro[0]}</p>
+        <div class="acts"><a class="link" href={p + i.path}>{u.x.more} <span aria-hidden="true">{arrow}</span></a></div>
+      </div>
+    </section>
+  );
+})}
+
+<section class="scene s-credits" id="about" data-chapter={u.nav.about} aria-labelledby="c-about-h">
+  <div class="in" data-r>
+    <p class="chap center">{u.about.eyebrow}</p>
+    <h2 id="c-about-h">{u.about.title}</h2>
+    {u.about.body.map((b) => <p>{b}</p>)}
+  </div>
+</section>

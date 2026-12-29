@@ -1,0 +1,27 @@
+/* Shared base for both layouts. Layout-specific rules live in c.css (desktop) and d.css (phone),
+   every selector there is scoped under .v-c or .v-d so the two trees never style each other. */
+@import './tokens.css';
+
+/* Which tree a screen gets. Keep 860/861 in sync with src/scripts/breakpoint.ts. */
+@media (max-width: 860px) { .v-c { display: none !important; } }
+@media (min-width: 861px) { .v-d { display: none !important; } }
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:var(--font-text);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,picture{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance}
+button{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.latin{font-family:var(--font-display);direction:ltr;unicode-bidi:isolate}
+bdi{white-space:nowrap}
+.skip{position:fixed;inset-block-start:8px;inset-inline-start:8px;z-index:var(--z-skip);background:#fff;color:#080d19;padding:12px 18px;border-radius:var(--r-sm);font-weight:700;transform:translateY(-200%);transition:transform var(--d-fast)}
+.skip:focus{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+body{background:#000}
+@media (max-width:860px){body{background:#3A2490}}
