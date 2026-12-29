@@ -8,7 +8,7 @@ import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 const update = process.argv.includes('--update');
 const base = 'tests/visual/baseline', diffDir = 'tests/visual/diff';
 mkdirSync(base, { recursive: true }); mkdirSync(diffDir, { recursive: true });
-const pages = { home: '/', 'home-en': '/en/', mishmeret: '/apps/mishmeret/', cipher: '/games/cipher-worlds/', 'toilet-king': '/en/games/toilet-king/', press: '/press/', support: '/support/' };
+const pages = { home: '/', 'home-en': '/en/', mishmeret: '/apps/mishmeret/', cipher: '/games/cipher-worlds/', 'toilet-king': '/en/games/toilet-king/', support: '/support/' };
 const sizes = { m: [390, 844], d: [1440, 900] };
 const server = await serve(4182);
 const browser = await chromium.launch({ channel: 'chrome' });

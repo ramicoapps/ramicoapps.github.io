@@ -27,14 +27,13 @@ await ctx.close();
 ctx = await browser.newContext({ viewport: { width: 375, height: 800 }, reducedMotion: 'reduce' });
 page = await ctx.newPage();
 await page.goto('http://localhost:4174/en/');
-await page.focus('.v-d [data-d-folder="d-f-games"]');
+await page.focus('.c-menu-btn');
 await page.keyboard.press('Enter');
-ok(await page.evaluate(() => document.getElementById('d-f-games').open), 'phone: Games folder opens with Enter');
+ok((await page.getAttribute('.c-menu-btn', 'aria-expanded')) === 'true', 'phone: menu opens with Enter');
+ok(await page.evaluate(() => document.activeElement?.closest('#c-nav') !== null), 'phone: focus moves into the open menu');
 await page.keyboard.press('Escape');
-ok(await page.evaluate(() => !document.getElementById('d-f-games').open), 'phone: Escape closes the folder');
-ok(await page.evaluate(() => document.activeElement?.dataset.dFolder === 'd-f-games'), 'phone: focus returns to the dock button');
-await page.keyboard.press('Tab');
-ok(await page.evaluate(() => !!document.activeElement?.closest('.v-d')), 'phone: Tab stays in the visible phone layout');
+ok((await page.getAttribute('.c-menu-btn', 'aria-expanded')) === 'false', 'phone: Escape closes the menu');
+ok(await page.evaluate(() => document.activeElement?.classList.contains('c-menu-btn')), 'phone: focus returns to the menu button');
 await ctx.close();
 
 // reduced motion off: reveal still ends visible

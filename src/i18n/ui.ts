@@ -61,14 +61,9 @@ export const ui = {
     breadcrumbHome: 'בית',
     // Interface words for the two layouts (desktop "C" scenes, phone "D" home screen).
     x: {
-      soon: 'בפיתוח', soonEyebrow: 'בדרך', soonTitle: 'משחקים שבפיתוח',
-      soonLead: 'עוד שני משחקים בדרך. הם עדיין לא בחנויות, וכאן אפשר להציץ על מה שמתבשל.',
-      more: 'לפרטים', status: 'סטטוס', statusValue: 'בפיתוח, עדיין לא בחנויות', notInStores: 'עדיין לא בחנויות',
-      featuresSoon: 'מה מחכה', gallerySoon: 'מתוך המשחק', contact: 'יצירת קשר', crumbsApps: 'האפליקציות שלנו', crumbsGames: 'המשחקים שלנו',
-      chapters: 'פרקים', scroll: 'גללו', nextChapter: 'הפרק הבא', homeScreen: 'מסך הבית', notifications: 'התראות',
-      openHint: 'לחצו על אייקון כדי לפתוח', available: 'זמינה ב-App Store וב-Google Play', kind: 'סוג', close: 'סגירה',
-      page: (i: number) => `עמוד ${i}`, pages: 'עמודי מסך הבית', press: 'ערכת עיתונות', privacy: 'פרטיות', a11y: 'נגישות',
-      quick: 'קישורים מהירים', products: 'מוצרים', startShift: 'התחל משמרת',
+      soon: 'בפיתוח', more: 'לפרטים', status: 'סטטוס', statusValue: 'בפיתוח, עדיין לא בחנויות', featuresSoon: 'מה מחכה',
+      gallerySoon: 'מתוך המשחק', crumbsApps: 'האפליקציות שלנו', crumbsGames: 'המשחקים שלנו', chapters: 'פרקים', scroll: 'גללו',
+      nextChapter: 'הפרק הבא', startShift: 'התחל משמרת',
     },
   },
   en: {
@@ -130,14 +125,9 @@ export const ui = {
     notFound: { title: 'Page not found', text: 'The address is wrong or the page has moved.', home: 'Back to the home page' },
     breadcrumbHome: 'Home',
     x: {
-      soon: 'In development', soonEyebrow: 'On the way', soonTitle: 'Games in development',
-      soonLead: 'Two more games are on the way. They are not in the stores yet, and this is a peek at what we are making.',
-      more: 'Details', status: 'Status', statusValue: 'In development, not yet in the stores', notInStores: 'Not in the stores yet',
-      featuresSoon: "What's coming", gallerySoon: 'From the game', contact: 'Contact', crumbsApps: 'Our apps', crumbsGames: 'Our games',
-      chapters: 'Chapters', scroll: 'Scroll', nextChapter: 'Next chapter', homeScreen: 'Home screen', notifications: 'Notifications',
-      openHint: 'Tap an icon to open it', available: 'On the App Store and Google Play', kind: 'Type', close: 'Close',
-      page: (i: number) => `Page ${i}`, pages: 'Home screen pages', press: 'Press kit', privacy: 'Privacy', a11y: 'Accessibility',
-      quick: 'Quick links', products: 'Products', startShift: 'Start shift',
+      soon: 'In development', more: 'Details', status: 'Status', statusValue: 'In development, not yet in the stores',
+      featuresSoon: "What's coming", gallerySoon: 'From the game', crumbsApps: 'Our apps', crumbsGames: 'Our games', chapters: 'Chapters',
+      scroll: 'Scroll', nextChapter: 'Next chapter', startShift: 'Start shift',
     },
   },
 } satisfies Record<Lang, unknown>;

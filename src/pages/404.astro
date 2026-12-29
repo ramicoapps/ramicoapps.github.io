@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import DocC from '../components/c/DocC.astro';
-import DocD from '../components/d/DocD.astro';
 import NotFoundBody from '../components/NotFoundBody.astro';
 import { ui } from '../i18n/ui';
 ---
 <Base lang="he" title="404 · RamiCoApps" description={ui.he.notFound.text} path="/404/" noindex noAlt>
-  <DocC slot="c" title={ui.he.notFound.title} lead={ui.he.notFound.text}><NotFoundBody /></DocC>
-  <DocD slot="d" lang="he" path="/404/" title={ui.he.notFound.title} lead={ui.he.notFound.text} glyph="info" noAlt><NotFoundBody /></DocD>
+  <DocC title={ui.he.notFound.title} lead={ui.he.notFound.text}><NotFoundBody /></DocC>
 </Base>

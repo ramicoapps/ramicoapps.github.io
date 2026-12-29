@@ -1,10 +1,6 @@
-/* Shared base for both layouts. Layout-specific rules live in c.css (desktop) and d.css (phone),
-   every selector there is scoped under .v-c or .v-d so the two trees never style each other. */
+/* Shared base. Site layout rules live in c.css, scoped under .v-c. */
 @import './tokens.css';
 
-/* Which tree a screen gets. Keep 860/861 in sync with src/scripts/breakpoint.ts. */
-@media (max-width: 860px) { .v-c { display: none !important; } }
-@media (min-width: 861px) { .v-d { display: none !important; } }
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -24,4 +20,3 @@ bdi{white-space:nowrap}
 .skip:focus{transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 body{background:#000}
-@media (max-width:860px){body{background:#3A2490}}

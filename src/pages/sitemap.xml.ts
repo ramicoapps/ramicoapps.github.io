@@ -3,7 +3,7 @@ import { published, pathFor } from '../data/products';
 
 const site = 'https://ramicoapps.github.io';
 export function GET() {
-  const pairs = ['/', '/support/', '/press/', ...published().map(pathFor), ...upcoming.map((g) => `/games/${g.slug}/`)];
+  const pairs = ['/', '/support/', ...published().map(pathFor), ...upcoming.map((g) => `/games/${g.slug}/`)];
   const url = (path: string) => `${site}${path}`;
   const entries = pairs.flatMap((p) => {
     const he = url(p), en = url('/en' + p);

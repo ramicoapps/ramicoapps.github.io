@@ -5,7 +5,6 @@ import heHeb from '@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.wof
 import heLat from '@fontsource-variable/heebo/files/heebo-latin-wght-normal.woff2?url';
 import '../styles/base.css';
 import '../styles/c.css';
-import '../styles/d.css';
 import HeaderC from '../components/c/HeaderC.astro';
 import FooterC from '../components/c/FooterC.astro';
 import { t, prefix } from '../i18n/ui';
@@ -76,17 +75,13 @@ const csp = [
   {jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
 <body>
-  <!-- Desktop layout "C" (>= 861px): cinematic scenes. Hidden on phones by base.css. -->
+  <!-- The site layout ("C", cinematic scenes) on every screen size. -->
   <div class="v-c">
     <a class="skip" href="#main">{u.skip}</a>
     <HeaderC lang={lang} path={path} current={current} noAlt={noAlt} />
     <main id="main"><slot name="c" /><slot /></main>
     <FooterC lang={lang} />
   </div>
-  <!-- Phone layout "D" (<= 860px): the site as a phone home screen. Hidden on desktops. -->
-  <div class="v-d">
-    <slot name="d" />
-  </div>
-  <script>import '../scripts/c.ts'; import '../scripts/d.ts';</script>
+  <script>import '../scripts/c.ts';</script>
 </body>
 </html>

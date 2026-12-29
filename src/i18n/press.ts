@@ -1,7 +1,0 @@
-// Press kit strings (moved verbatim from components/Press.astro).
-import type { Lang } from '../data/products';
-export const pressStrings = (lang: Lang) => ({
-
-  he: { title: 'ערכת עיתונות', lead: 'לוגו, אייקונים וצילומי מסך רשמיים של RamiCoApps ושל המוצרים שלנו, לשימוש בכתבות, בסקירות ובמאמרים.', logo: 'לוגו', logoText: 'הסימן הרשמי, ללא שינוי. אפשר להשתמש בגרסה הצבעונית או בגרסה חד-צבעית. אין לצבוע מחדש, למתוח, לסובב או להוסיף אפקטים.', color: 'צבעוני', dark: 'חד-צבעי כהה', light: 'חד-צבעי בהיר', icons: 'אייקוני אפליקציה', shots: 'צילומי מסך', all: 'הורדת כל הנכסים (ZIP)', zipNote: 'כולל את הלוגו בכל הגרסאות, האייקונים וקובץ עובדות עם קישורי החנויות.', contact: 'פנייה לעיתונאים', contactText: 'שאלות, חומרים נוספים או ראיון:', svg: 'SVG', png: 'PNG', dl: 'הורדה' },
-  en: { title: 'Press kit', lead: 'Official logo, icons and screenshots of RamiCoApps and our products, for articles, reviews and write-ups.', logo: 'Logo', logoText: 'The official mark, unchanged. Use the colour or a single-colour version. Please do not recolour, stretch, rotate or add effects.', color: 'Colour', dark: 'Mono, dark', light: 'Mono, light', icons: 'App icons', shots: 'Screenshots', all: 'Download all assets (ZIP)', zipNote: 'Includes every logo version, the app icons and a facts file with the store links.', contact: 'Press contact', contactText: 'Questions, more material or an interview:', svg: 'SVG', png: 'PNG', dl: 'Download' },
-})[lang];

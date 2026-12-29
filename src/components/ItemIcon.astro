@@ -1,9 +1,0 @@
----
-// App icon of a product: the real icon, or for a game in development a crop of its real art.
-import Img from './Img.astro';
-import type { Item } from '../data/view';
-const { item, tree = 'both', size = 64, eager = false } = Astro.props as { item: Item; tree?: 'c' | 'd' | 'both'; size?: number; eager?: boolean };
----
-{item.icon
-  ? <Img src={item.icon} alt="" tree={tree} widths={[size, size * 2]} sizes={`${size}px`} eager={eager} />
-  : <Img src={item.iconCrop!.img} alt="" tree={tree} widths={[size * 2, size * 4]} sizes={`${size}px`} style={`--pos:${item.iconCrop!.position};--scale:${item.iconCrop!.scale}`} class="crop" eager={eager} />}

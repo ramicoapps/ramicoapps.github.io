@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import ItemC from './c/ItemC.astro';
-import ItemD from './d/ItemD.astro';
 import { itemBySlug } from '../data/view';
 import { t, prefix } from '../i18n/ui';
 import { pathFor, SUPPORT_EMAIL, type Lang, type Product } from '../data/products';
@@ -37,6 +36,5 @@ const og = `/img/og-${product.slug}.png`;
 const item = itemBySlug(product.slug, lang);
 ---
 <Base lang={lang} title={`${product.name[lang]} · RamiCoApps`} description={product.metaDescription[lang]} path={pathFor(product)} current={isGame ? 'games' : 'apps'} image={og} jsonld={jsonld} headerSolid={product.theme.mode === "light"}>
-  <ItemC slot="c" lang={lang} item={item} />
-  <ItemD slot="d" lang={lang} item={item} />
+  <ItemC lang={lang} item={item} />
 </Base>

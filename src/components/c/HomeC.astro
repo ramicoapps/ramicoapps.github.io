@@ -45,7 +45,7 @@ const kindLabel = (k: 'app' | 'game') => (k === 'app' ? u.product.app : u.produc
           <div class="acts"><StoreBadges item={i} lang={lang} /><a class="link" href={p + i.path}>{u.product.page} <span aria-hidden="true">{arrow}</span></a></div>
         </div>
         <div class="ring" data-r="zoom" aria-hidden="true">
-          <div class="ph tilt"><Img src={i.shots[0].img} alt="" tree="c" widths={[260, 520]} sizes="240px" /></div>
+          <div class="ph tilt"><Img src={i.shots[0].img} alt="" widths={[260, 520]} sizes="240px" /></div>
           {i.slug === 'mishmeret' && <span class="lbl">{u.x.startShift}</span>}
         </div>
       </div>
@@ -54,10 +54,10 @@ const kindLabel = (k: 'app' | 'game') => (k === 'app' ? u.product.app : u.produc
   if (i.live) return (
     <section class="scene s-game" id={`c-${i.slug}`} data-chapter={i.name} aria-labelledby={`c-h-${i.slug}`}>
       {id && <span class="anchor" id={id}></span>}
-      {i.art && <Img class="bg blur" src={i.art} alt="" tree="c" widths={[320]} sizes="320px" />}
-      {i.art && <Img class="tall" src={i.art} alt="" tree="c" widths={[640]} sizes="46vw" />}
+      {i.art && <Img class="bg blur" src={i.art} alt="" widths={[320]} sizes="320px" />}
+      {i.art && <Img class="tall" src={i.art} alt="" widths={[640]} sizes="46vw" />}
       <div class="shade"></div>
-      {i.mascot && <Img class="mascot" src={i.mascot} alt="" tree="c" widths={[300, 600]} sizes="300px" />}
+      {i.mascot && <Img class="mascot" src={i.mascot} alt="" widths={[300, 600]} sizes="300px" />}
       <div class="in" data-r>
         <p class="chap">{label}</p>
         {i.slug === 'cipher-worlds' && <div class="morse" aria-hidden="true">·−−· ·· ·−−·</div>}
@@ -70,7 +70,7 @@ const kindLabel = (k: 'app' | 'game') => (k === 'app' ? u.product.app : u.produc
   return (
     <section class:list={['scene', 's-full', { center: i.night }]} id={`c-${i.slug}`} data-chapter={i.name} style={`--bg:${i.theme.bg}`} aria-labelledby={`c-h-${i.slug}`}>
       {id && <span class="anchor" id={id}></span>}
-      {i.art && <Img class="bg" src={i.art} alt="" tree="c" widths={[1100, 1600]} sizes="100vw" />}
+      {i.art && <Img class="bg" src={i.art} alt="" widths={[1100, 1600]} sizes="100vw" />}
       <div class="shade"></div>
       <div class="in" data-r>
         <p class="chap">{label}</p>

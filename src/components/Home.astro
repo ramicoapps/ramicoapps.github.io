@@ -2,7 +2,6 @@
 // Home page: desktop layout C (scenes) and phone layout D (home screen) from the same data.
 import Base from '../layouts/Base.astro';
 import HomeC from './c/HomeC.astro';
-import HomeD from './d/HomeD.astro';
 import type { Lang } from '../data/products';
 const { lang } = Astro.props as { lang: Lang };
 const site = 'https://ramicoapps.github.io';
@@ -12,6 +11,5 @@ const jsonld = [
 ];
 ---
 <Base lang={lang} title={lang === 'he' ? 'RamiCoApps · אפליקציות ומשחקים' : 'RamiCoApps · Apps and games'} description={lang === 'he' ? 'RamiCoApps: סטודיו עצמאי לאפליקציות ומשחקים. משמרת, מעקב משמרות ומחשבון שכר, ו-Cipher Worlds: Morse, משחק ללימוד קוד מורס. לאייפון ולאנדרואיד.' : 'RamiCoApps: an independent studio for apps and games. Mishmeret, a shift and pay tracker, and Cipher Worlds: Morse, a game for learning Morse code. For iPhone and Android.'} path="/" jsonld={jsonld}>
-  <HomeC slot="c" lang={lang} />
-  <HomeD slot="d" lang={lang} />
+  <HomeC lang={lang} />
 </Base>

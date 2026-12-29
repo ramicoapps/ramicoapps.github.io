@@ -16,7 +16,6 @@
     "build:design": "INCLUDE_DESIGN=1 astro build",
     "check:visual": "node scripts/visual.mjs",
     "visual:update": "node scripts/visual.mjs --update",
-    "press-kit": "python3 scripts/make-press-kit.py",
     "check:layout": "node scripts/layout.mjs"
   },
   "dependencies": {

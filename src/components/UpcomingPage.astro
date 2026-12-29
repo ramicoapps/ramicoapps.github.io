@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import ItemC from './c/ItemC.astro';
-import ItemD from './d/ItemD.astro';
 import { itemBySlug } from '../data/view';
 import { prefix } from '../i18n/ui';
 import { SUPPORT_EMAIL, type Lang } from '../data/products';
@@ -23,6 +22,5 @@ const jsonld = [{
 const item = itemBySlug(game.slug, lang);
 ---
 <Base lang={lang} title={`${game.name[lang]} · RamiCoApps`} description={game.metaDescription[lang]} path={path} current="games" image="/img/og.png" jsonld={jsonld}>
-  <ItemC slot="c" lang={lang} item={item} />
-  <ItemD slot="d" lang={lang} item={item} />
+  <ItemC lang={lang} item={item} />
 </Base>

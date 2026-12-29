@@ -1,22 +1,37 @@
 // Desktop layout "C": header state, scroll reveals, parallax, chapter dots, screenshot reel.
-// Everything is scoped to .v-c and does nothing while that tree is hidden (phones).
-import { HIDE_C } from './breakpoint';
+// Everything is scoped to .v-c (the site layout on every screen).
 
 const tree = document.querySelector<HTMLElement>('.v-c');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const hidden = matchMedia(HIDE_C);
 
 if (tree) {
   // Header: solid after the first screen; dark text while it sits over a light scene.
   const hdr = tree.querySelector<HTMLElement>('[data-c-hdr]');
   const light = Array.from(tree.querySelectorAll<HTMLElement>('.s-light'));
   const paintHeader = () => {
-    if (!hdr || hidden.matches) return;
+    if (!hdr) return;
     hdr.toggleAttribute('data-solid', scrollY > innerHeight * 0.6);
     hdr.toggleAttribute('data-on-light', light.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }));
   };
   addEventListener('scroll', paintHeader, { passive: true });
   paintHeader();
+
+  // Menu (narrow screens): toggle, Escape closes and returns focus, a link closes it.
+  const menuBtn = tree.querySelector<HTMLButtonElement>('[data-c-menu]');
+  const nav = tree.querySelector<HTMLElement>('#c-nav');
+  if (menuBtn && nav) {
+    const setOpen = (open: boolean) => {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      nav.toggleAttribute('data-open', open);
+      hdr?.toggleAttribute('data-menu', open);
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) nav.querySelector<HTMLElement>('a')?.focus();
+    };
+    menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.hasAttribute('data-open')) { setOpen(false); menuBtn.focus(); } });
+    matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
+  }
 
   // Reveal: anything at or above the viewport bottom is shown, so a jump (anchor, End key,
   // scrollbar drag) never leaves a skipped section invisible.
@@ -26,12 +41,10 @@ if (tree) {
     let queued = false;
     const sweep = () => {
       queued = false;
-      if (hidden.matches) return;
       for (const el of items) if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < innerHeight * 0.92) el.classList.add('is-in');
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sweep); } }, { passive: true });
     addEventListener('resize', sweep);
-    hidden.addEventListener('change', sweep);
     sweep();
   }
 
@@ -41,7 +54,6 @@ if (tree) {
     let ticking = false;
     const run = () => {
       ticking = false;
-      if (hidden.matches) return;
       for (const el of par) {
         const r = el.parentElement!.getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) continue;

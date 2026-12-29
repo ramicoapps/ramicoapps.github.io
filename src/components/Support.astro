@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import DocC from './c/DocC.astro';
-import DocD from './d/DocD.astro';
 import SupportBody from './SupportBody.astro';
 import { t } from '../i18n/ui';
 import type { Lang } from '../data/products';
@@ -9,6 +8,5 @@ const { lang } = Astro.props as { lang: Lang };
 const u = t(lang);
 ---
 <Base lang={lang} title={`${u.support.title} · RamiCoApps`} description={u.support.lead} path="/support/" current="support">
-  <DocC slot="c" title={u.support.title} lead={u.support.lead}><SupportBody lang={lang} id="c-sup" /></DocC>
-  <DocD slot="d" lang={lang} path="/support/" title={u.support.title} lead={u.support.lead}><SupportBody lang={lang} id="d-sup" /></DocD>
+  <DocC title={u.support.title} lead={u.support.lead}><SupportBody lang={lang} id="c-sup" /></DocC>
 </Base>
