@@ -53,12 +53,13 @@ const legalDocs = (licenses: L10n) => [
 const cwSlides: { n: string; alt: L10n }[] = [
   { n: '01-learn-by-playing', alt: { he: 'לומדים מורס דרך משחק: מסך הבית עם פיפ בתלבושת פיראט וכפתור ההתחלה', en: 'Learn Morse code by playing: the home screen with Pip in a pirate outfit and the start button' } },
   { n: '02-worlds', alt: { he: '13 עולמות לגלות: מפת העולמות עם 195 שלבים', en: '13 worlds to explore: the world map with 195 levels' } },
-  { n: '03-send', alt: { he: 'משדרים מורס אמיתי: מקישים על מפתח מורס ושולחים אות', en: 'Tap out real Morse: tapping a Morse key to send a letter' } },
-  { n: '04-listen', alt: { he: 'מאמנים את האוזן: שומעים צליל ובוחרים את האות', en: 'Train your ear: hear a signal and pick the letter' } },
-  { n: '05-decode', alt: { he: 'מפענחים הודעות סודיות: מילים, מספרים וסימני פיסוק', en: 'Crack secret messages: words, numbers and punctuation' } },
-  { n: '06-rewards', alt: { he: 'כוכבים, מטבעות ופרסים: מסך סיום השלב עם הישגים חדשים', en: 'Win stars, coins and rewards: the level complete screen with new achievements' } },
-  { n: '07-dress-up', alt: { he: 'מלבישים את פיפ: המלתחה עם תלבושות וכובעים', en: 'Dress up Pip: the wardrobe with outfits and hats' } },
-  { n: '08-pips-world', alt: { he: 'בונים את העולם של פיפ ופוגשים את החברים שלו', en: "Build Pip's World and meet Pip's friends" } },
+  { n: '03-translator', alt: { he: 'מתרגם מורס: כותבים הודעה ורואים כל אות מעל סימן המורס שלה', en: 'Morse translator: type a message and see each letter above its Morse signal' } },
+  { n: '04-send', alt: { he: 'משדרים מורס אמיתי: מקישים על מפתח מורס ושולחים אות', en: 'Tap out real Morse: tapping a Morse key to send a letter' } },
+  { n: '05-listen', alt: { he: 'מאמנים את האוזן: שומעים צליל ובוחרים את האות', en: 'Train your ear: hear a signal and pick the letter' } },
+  { n: '06-decode', alt: { he: 'מפענחים הודעות סודיות: מילים, מספרים וסימני פיסוק', en: 'Crack secret messages: words, numbers and punctuation' } },
+  { n: '07-rewards', alt: { he: 'כוכבים, מטבעות ופרסים: מסך סיום השלב עם הישגים חדשים', en: 'Win stars, coins and rewards: the level complete screen with new achievements' } },
+  { n: '08-dress-up', alt: { he: 'מלבישים את פיפ: המלתחה עם תלבושות וכובעים', en: 'Dress up Pip: the wardrobe with outfits and hats' } },
+  { n: '09-pips-world', alt: { he: 'בונים את העולם של פיפ ופוגשים את החברים שלו', en: "Build Pip's World and meet Pip's friends" } },
 ];
 
 export const products: Product[] = [

@@ -20,7 +20,7 @@ await page.goto('http://localhost:4174/games/cipher-worlds/');
 await page.focus('[data-gallery] .track');
 await page.keyboard.press('ArrowLeft'); // RTL: left = next
 await page.waitForTimeout(400);
-ok((await page.textContent('[data-gallery] .count')).trim() === '2 / 8', 'RTL gallery: ArrowLeft goes to the next screen');
+ok((await page.textContent('[data-gallery] .count')).trim().startsWith('2 / '), 'RTL gallery: ArrowLeft goes to the next screen');
 await ctx.close();
 
 ctx = await browser.newContext({ viewport: { width: 375, height: 800 }, reducedMotion: 'reduce' });
