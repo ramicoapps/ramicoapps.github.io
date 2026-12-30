@@ -9,7 +9,7 @@ export const ui = {
     langSwitch: { label: 'English', short: 'EN', aria: 'English version of this page', hreflang: 'en' },
     hero: {
       title: 'אפליקציות ומשחקים, בנויים בקפידה.',
-      lead: 'משמרת, מעקב משמרות ומחשבון שכר. <bdi>Cipher Worlds: Morse</bdi>, משחק ללימוד קוד מורס. לאייפון ולאנדרואיד.',
+      lead: 'משמרת, שעון נוכחות ומחשבון שכר. <bdi>Cipher Worlds: Morse</bdi>, משחק ללימוד קוד מורס. לאייפון ולאנדרואיד.',
       ctaApps: 'גלו את האפליקציות',
       ctaGames: 'גלו את המשחקים',
       eyebrow: 'סטודיו עצמאי לאפליקציות ומשחקים',
@@ -21,7 +21,7 @@ export const ui = {
       title: 'סטודיו עצמאי, מוצרים אמיתיים',
       body: [
         'RamiCoApps הוא סטודיו עצמאי לפיתוח אפליקציות ומשחקים. כל מוצר נבנה מרעיון ברור, ממשיך בתכנון מדויק ומגיע לחוויית שימוש פשוטה ומוקפדת.',
-        'שני המוצרים שלנו זמינים באייפון ובאנדרואיד, בעברית ובאנגלית, עם מסמכי פרטיות ונגישות מלאים לכל מוצר.',
+        'שני המוצרים שלנו זמינים באייפון ובאנדרואיד, ב־7 שפות, עם מסמכי פרטיות ונגישות מלאים לכל מוצר.',
       ],
       facts: [['2', 'מוצרים בחנויות'], ['iOS + Android', 'בשתי החנויות'], ['7', 'שפות בכל מוצר']],
     },
@@ -86,7 +86,7 @@ export const ui = {
       title: 'An independent studio, real products',
       body: [
         'RamiCoApps is an independent studio for apps and games. Every product starts from a clear idea, continues with careful planning and ends in an experience that is simple and polished.',
-        'Both of our products are available on iPhone and Android, in Hebrew and English, with complete privacy and accessibility documents for each.',
+        'Both of our products are available on iPhone and Android, in 7 languages, with complete privacy and accessibility documents for each.',
       ],
       facts: [['2', 'products in the stores'], ['iOS + Android', 'in both stores'], ['7', 'languages in each product']],
     },
