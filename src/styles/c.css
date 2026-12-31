@@ -276,3 +276,7 @@
 
 /* Home scene with a composed 16:9 poster (logo top-left, king right): keep the poster whole on wide screens */
 @media (min-width:861px){.v-c .scene.art-fit > picture.bg{inset:0;height:100%}.v-c .scene.art-fit picture.bg img{object-position:0% 50%}}
+
+/* Toilet King home scene: portrait poster on phones, landscape poster on wide screens (only one is ever fetched) */
+.v-c .scene > picture.bg-phone{display:none}
+@media (max-width:860px){.v-c .scene > picture.bg-wide{display:none}.v-c .scene > picture.bg-phone{display:block}.v-c .scene.art-fit > picture.bg-phone{inset:0;height:100%}.v-c .scene.art-fit picture.bg-phone img{object-position:50% 40%}}

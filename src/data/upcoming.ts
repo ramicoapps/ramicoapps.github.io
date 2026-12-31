@@ -21,6 +21,7 @@ export interface Upcoming {
   platforms: ('iOS' | 'Android')[];
   cover: ImageMetadata;
   homeArt?: ImageMetadata; // scene art for the home page only
+  homeArtPhone?: ImageMetadata; // portrait version for phone widths
   shots: { img: ImageMetadata; alt: L10n }[];
   accent: string;
   legal?: { href: Partial<Record<Lang, string>>; label: L10n }[];
@@ -50,6 +51,7 @@ export const upcoming: Upcoming[] = [
     platforms: ['Android', 'iOS'],
     cover: I('tk/key-art'),
     homeArt: I('tk/home-scene'),
+    homeArtPhone: I('tk/home-scene-phone'),
     shots: [
       { img: I('tk/map'), alt: { he: 'מפת העולם הראשון עם כוכבים לכל שלב', en: 'The world map of the first world with stars for each level' } },
       { img: I('tk/hud'), alt: { he: 'שלב במשחק: מגדלים לאורך השביל ומדדי הבריאות והגלים', en: 'A level in play: towers along the path with the health and wave meters' } },

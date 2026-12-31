@@ -27,6 +27,7 @@ export interface Item {
   portrait: boolean; // phone screenshots (portrait) or game captures (landscape)
   art?: ImageMetadata; // full-bleed scene art for the desktop layout
   homeArt?: ImageMetadata; // overrides art on the home page only
+  homeArtPhone?: ImageMetadata; // portrait version of homeArt for phone widths
   mascot?: ImageMetadata;
   stores?: { play: string; apple: string };
   legal: { href: string; label: string }[];
@@ -92,6 +93,7 @@ const fromUpcoming = (g: Upcoming, lang: Lang): Item => {
     portrait: false,
     art: g.world.bg ?? g.cover,
     homeArt: g.homeArt,
+    homeArtPhone: g.homeArtPhone,
     night,
     legal: (g.legal ?? []).flatMap((d) => { const href = d.href[lang] ?? d.href.en; return href ? [{ href, label: d.label[lang] }] : []; }),
     theme: night

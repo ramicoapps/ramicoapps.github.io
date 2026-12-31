@@ -70,7 +70,8 @@ const kindLabel = (k: 'app' | 'game') => (k === 'app' ? u.product.app : u.produc
   return (
     <section class:list={['scene', 's-full', { center: i.night, 'art-fit': !!i.homeArt }]} id={`c-${i.slug}`} data-chapter={i.name} style={`--bg:${i.theme.bg}`} aria-labelledby={`c-h-${i.slug}`}>
       {id && <span class="anchor" id={id}></span>}
-      {(i.homeArt ?? i.art) && <Img class="bg" src={(i.homeArt ?? i.art)!} alt="" widths={[1100, 1600]} sizes="100vw" />}
+      {(i.homeArt ?? i.art) && <Img class:list={['bg', { 'bg-wide': !!i.homeArtPhone }]} src={(i.homeArt ?? i.art)!} alt="" widths={[1100, 1600]} sizes="100vw" />}
+      {i.homeArtPhone && <Img class="bg bg-phone" src={i.homeArtPhone} alt="" widths={[640, 940]} sizes="100vw" />}
       <div class="shade"></div>
       <div class="in" data-r>
         <p class="chap">{label}</p>
