@@ -273,3 +273,6 @@
   .v-c .c-ftr-in{grid-template-columns:1fr;gap:24px}
   .v-c .s-credits,.v-c .t-feat,.v-c .t-say,.v-c .t-strip,.v-c .t-end{min-height:0;padding-block:72px}
 }
+
+/* Home scene with a composed 16:9 poster (logo top-left, king right): keep the poster whole on wide screens */
+@media (min-width:861px){.v-c .scene.art-fit > picture.bg{inset:0;height:100%}.v-c .scene.art-fit picture.bg img{object-position:0% 50%}}
